@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 Yuanqi Liang, Yingliang Yao, Xiaoyue Du, Guoyu Song, Ronglin Tang, Yaoguang Wang, and Meng Xu
+Copyright (c) 2026 Yuanqi Liang, Yingliang Yao, Xiaoyue Du, Guoyu Song, Siyuan Dong, and Meng Xu
 
 Portions of `src/environments/storage_model.py` and `src/environments/grid_model.py` are adapted from:
 `battery-dispatch-with-DRL` — Copyright (c) 2024 masa2203 (Manuel Sage & Yaoyao Fiona Zhao), MIT License.
