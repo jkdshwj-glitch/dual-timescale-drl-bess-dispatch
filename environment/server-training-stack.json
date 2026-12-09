@@ -1,0 +1,66 @@
+{
+  "production_460_training_server": {
+    "source_evidence": [
+      "preflight_server.json (Supplementary Table S1)",
+      "system_info.txt embedded inside all 1,068 saved Stable-Baselines3 .zip checkpoints"
+    ],
+    "os": "Linux-6.8.0-90-generic-x86_64-with-glibc2.35 (Ubuntu 22.04.1 SMP PREEMPT_DYNAMIC)",
+    "gpu_hardware": "4 x NVIDIA GeForce RTX 3090",
+    "python": "3.9.23",
+    "torch": "2.4.0+cu121",
+    "stable_baselines3": "1.7.0",
+    "gym": "0.21.0",
+    "numpy": "1.23.5",
+    "scipy": "1.9.1",
+    "pandas": "UNKNOWN_NOT_LOGGED_ON_TRAINING_SERVER",
+    "cloudpickle": "UNKNOWN_NOT_LOGGED_ON_TRAINING_SERVER",
+    "cuda_driver_and_cudnn_flags": "UNKNOWN_NOT_LOGGED_ON_TRAINING_SERVER (PyTorch 2.4.0+cu121 default runtime settings; TORCH_THREADS=1)"
+  },
+  "isolated_ablation_server_rtx4090": {
+    "source_evidence": [
+      "system_info.txt in legacy DE attribution checkpoints",
+      "path_map.json in RTX 4090 B0-L ablation archive",
+      "Supplementary Section S6 protocol-isolation specification"
+    ],
+    "os": "Linux-6.8.0-111-generic-x86_64-with-glibc2.35 (Ubuntu 22.04.1 SMP PREEMPT_DYNAMIC)",
+    "gpu_hardware": "NVIDIA GeForce RTX 4090 (24,564 MiB, driver 580.159.03)",
+    "python": "3.9.23",
+    "torch": "2.4.0+cu121",
+    "stable_baselines3": "1.7.0",
+    "gym": "0.21.0",
+    "numpy": "1.23.5",
+    "pandas": "1.5.3",
+    "scipy": "UNKNOWN_NOT_LOGGED_ON_ABLATION_SERVER"
+  },
+  "local_frozen_verification_environment": {
+    "os": "Windows-10-10.0.26300-SP0 (AMD64, 16 logical CPU cores, NVIDIA GeForce RTX 4060 Laptop GPU)",
+    "python": "3.9.13",
+    "torch": "2.5.1+cu121",
+    "stable_baselines3": "1.7.0",
+    "gym": "0.21.0",
+    "numpy": "1.21.5",
+    "pandas": "1.4.4",
+    "scipy": "1.9.1",
+    "cloudpickle": "2.0.0",
+    "track_a_ledger_reconstruction": {
+      "status": "PASS",
+      "numeric_cells_checked": 10895,
+      "max_abs_diff": 4.6566128730773926e-09
+    },
+    "track_b_frozen_eval_audit": {
+      "execution_status": "COMPLETED_ZERO_ERRORS (460/460 runs, 7456/7456 windows)",
+      "strict_numeric_match_status": "MISMATCH_UNDER_STRICT_1E6",
+      "strict_tolerance_cad": 1e-06,
+      "runs_ok_le_1e6_cad": 346,
+      "runs_mismatch_gt_1e6_cad": 114,
+      "episodes_ok_le_1e6_cad": 6045,
+      "episodes_mismatch_gt_1e6_cad": 1411,
+      "discrete_and_baseline_runs_mismatch_gt_1e6_cad": 24,
+      "discrete_and_baseline_max_abs_diff_cad": 1016.7260186630301,
+      "continuous_sac_runs_mismatch_gt_1e6_cad": 90,
+      "continuous_sac_max_abs_diff_cad": 0.01689661480486393,
+      "continuous_sac_max_rel_diff": 1.4990774769415155e-07,
+      "publishable_audit_report": "reports/AUDIT_REPORT_460.md"
+    }
+  }
+}

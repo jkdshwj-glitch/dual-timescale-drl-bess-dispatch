@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.1",
+  "cohort_name": "Protocol-Isolated Controlled Architecture & Interaction Ablation (DQN, Source Years 2022/2023, NVIDIA RTX 4090)",
+  "affected_paper_tables": [
+    "Main Table 7 (tab:ablation)",
+    "Supplementary Table S18 (tab:s6_allwin)",
+    "Supplementary Table S19 (tab:s6_b0l)",
+    "Supplementary Table S20 (tab:s6_inter)"
+  ],
+  "isolation_notice": "Executed on NVIDIA RTX 4090 (Ada Lovelace) and strictly isolated from the 460-run 4x RTX 3090 production suite.",
+  "groups": {
+    "AB": [
+      "AB-B0",
+      "AB-B0-L",
+      "AB-FLAT-P",
+      "AB-B3-Z",
+      "AB-MM-P",
+      "AB-B3",
+      "AB-MM-P-Z"
+    ],
+    "DE": [
+      "DE-B0",
+      "DE-B0-L",
+      "DE-FLAT-P",
+      "DE-B3-Z",
+      "DE-MM-P",
+      "DE-B3",
+      "DE-MM-P-Z"
+    ]
+  },
+  "artifact_availability": {
+    "per_seed_reference_tables_bundled": true,
+    "reference_files": [
+      "reference/ablation_rtx4090/main_group_scores.csv",
+      "reference/ablation_rtx4090/primary_comparisons_exact.csv",
+      "reference/ablation_rtx4090/b0l_comparisons_exact.csv",
+      "reference/ablation_rtx4090/interaction_comparisons_exact.csv",
+      "reference/ablation_rtx4090/architecture_parameters.csv"
+    ],
+    "checkpoint_inventory_csv": "manifests/ablation_rtx4090_checkpoints.csv",
+    "total_runs_archived": 130,
+    "total_checkpoint_zips_archived": 250,
+    "release_bundles": [
+      {
+        "filename": "bess_drl_rtx4090_ablation_AB_70runs.tar.gz",
+        "market": "AB",
+        "runs": 70,
+        "checkpoints": 140,
+        "groups": "AB-B0, AB-B3, AB-FLAT-P, AB-MM-P, AB-B3-Z (50 runs) + AB-B0-L (10 runs) + AB-MM-P-Z (10 runs)",
+        "archive_mb": 1235.67,
+        "sha256": "86fccdca8c11e288295e0007cc147d5da4bb6c7b08922c401c2052da7e9e3194"
+      },
+      {
+        "filename": "bess_drl_rtx4090_ablation_DE_60runs.tar.gz",
+        "market": "DE",
+        "runs": 60,
+        "checkpoints": 110,
+        "groups": "DE-B0, DE-B3 2022/2023 (20 runs) + DE-FLAT-P, DE-MM-P, DE-B3-Z 2022/2023 (30 runs) + DE-B0-L 2022 (5 runs) + DE-MM-P-Z 2022 (5 runs)",
+        "archive_mb": 1016.41,
+        "sha256": "fd4e6ec501252ea6ecab2d16f0f35f51ed5b94e21c5a3b2d66393fa9993efffb"
+      }
+    ],
+    "frozen_model_checkpoints_status": {
+      "DE_2022_AND_2023_ALL_7_GROUPS": "60 runs (110 unmodified .zip checkpoints + scaling.npz + evaluations + results) retrieved from RTX 4090 server and packaged into bess_drl_rtx4090_ablation_DE_60runs.tar.gz (staged locally pending public upload). Note: DE 2025 was never scheduled for B0-L in the original protocol and remains N/A in Table 7 / Fig. 7b / Table S18.",
+      "AB_2022_ALL_7_GROUPS": "70 runs (140 unmodified .zip checkpoints + scaling.npz + evaluations + results) retrieved from RTX 4090 server and packaged into bess_drl_rtx4090_ablation_AB_70runs.tar.gz (staged locally pending public upload).",
+      "hosting_status": "STAGED_LOCALLY_PENDING_PUBLIC_UPLOAD"
+    },
+    "local_verification_performed": {
+      "windows_short_path_unpack_pass": true,
+      "all_14_cohorts_2022_sb3_dqn_load_pass": true,
+      "representative_cross_year_replays_verified_within_1e6_cad": [
+        {
+          "market": "AB",
+          "group": "AB-B3",
+          "seed": 101,
+          "target_year": 2024,
+          "abs_diff_cad": 5.821e-11
+        },
+        {
+          "market": "AB",
+          "group": "AB-MM-P",
+          "seed": 101,
+          "target_year": 2024,
+          "abs_diff_cad": 0.0
+        },
+        {
+          "market": "AB",
+          "group": "AB-B0-L",
+          "seed": 101,
+          "target_year": 2024,
+          "abs_diff_cad": 4.802e-10
+        },
+        {
+          "market": "DE",
+          "group": "DE-B3",
+          "seed": 101,
+          "target_year": 2024,
+          "abs_diff_cad": 1.164e-09
+        },
+        {
+          "market": "DE",
+          "group": "DE-B0-L",
+          "seed": 101,
+          "target_year": 2024,
+          "abs_diff_cad": 1.513e-09
+        },
+        {
+          "market": "DE",
+          "group": "DE-FLAT-P",
+          "seed": 101,
+          "target_year": 2025,
+          "abs_diff_cad": 1.048e-09
+        }
+      ],
+      "full_130_run_rtx4090_replay_status": "SPOT_VERIFIED_6_COHORTS_ONLY (full 130-run RTX 4090 replay not re-executed; all 130 runs archived with original per-seed evaluation JSONs)"
+    },
+    "reproduction_track_classification": {
+      "Track_A_table_reconstruction": "SUPPORTED_AND_VERIFIED (exact reconstruction of Table 7 and Tables S18-S20 from bundled per-seed evaluation tables)",
+      "Track_B_frozen_weight_inference": "WEIGHTS_ARCHIVED_AND_SPOT_VERIFIED (all 130 runs / 250 checkpoints packaged into 2 release bundles staged locally pending public upload; 14/14 cohorts DQN.load verified and 6 representative cohorts replayed within <= 1.51e-09 CAD)",
+      "Track_C_from_scratch_training": "CODE_PROVIDED (`python train.py --market {DE,AB} --source-year 2022 --algo dqn --group {B0,B0-L,FLAT-P,B3-Z,MM-P,B3}`), requires RTX 4090 / PyTorch 2.4.0+cu121 for hardware parity"
+    }
+  }
+}

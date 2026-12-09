@@ -1,0 +1,21 @@
+{
+  "steps": 876000,
+  "threshold": 0.02,
+  "rule": "either source improves >2% after 438k",
+  "runs": [
+    {
+      "run_id": "wave3b_preflight_DE_ppo_B3_src2022_seed101",
+      "run_dir": "wave3b_preflight/accepted/wave3b_preflight_DE_ppo_B3_src2022_seed101",
+      "gain_after_438k": 0.030869870155077087,
+      "acceptance_lock_sha256": "cdefde69793467dc9e35a04775e5d86c3c2ba84860d214fdc63aff1770a27c40",
+      "candidates_sha256": "63db63cfb56d7c12c14525d09dfb32e962108152da3d3f05dc98faae815616ac"
+    },
+    {
+      "run_id": "wave3b_preflight_AB_ppo_B3_src2023_seed101",
+      "run_dir": "wave3b_preflight/accepted/wave3b_preflight_AB_ppo_B3_src2023_seed101",
+      "gain_after_438k": 0.0,
+      "acceptance_lock_sha256": "2fc57ca14af97d38c1d1c0b232f3face60ccacd7f5aba8ad3ac592da4ef518a5",
+      "candidates_sha256": "0e83c89e9f64d50666ad17834ef5edd1de07e26bc60b2c520df1dc22a859b1b0"
+    }
+  ]
+}

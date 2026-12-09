@@ -81,10 +81,13 @@ class BatteryArbitrageEnvAB(gym.Env):
 
         entry = dict(
             idx=t, date=self.dates[t], price=float(self.price[t]),
+            avail_charge_power=float(AB_AVAIL_POWER),
             action_idx=action_idx, action=a, requested_action=a,
             actual_action=float(actual), soc_before=soc_before,
             soc_after=soc_after, flow=float(flow), cash=float(cash),
             degr_cost=float(degr_cost), reward_econ=float(raw),
+            u_soc=u_soc, u_corr=u_corr,
+            lambda_soc=self.lambda_soc, lambda_corr=self.lambda_corr,
             soc_pen=float(soc_pen), corr_pen=float(corr_pen),
             reward_env=float(reward), reward_raw=float(raw),
         )

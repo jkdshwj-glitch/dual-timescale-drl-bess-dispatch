@@ -5,6 +5,7 @@ import numpy as np
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DATA_ROOT = Path(os.environ.get("BESS_DATA_ROOT", str(REPO_ROOT / "data")))
+ARTIFACTS_ROOT = Path(os.environ.get("BESS_ARTIFACTS_ROOT", str(REPO_ROOT / "artifacts")))
 OUTPUT_ROOT = Path(os.environ.get("BESS_OUTPUT_ROOT", str(REPO_ROOT / "outputs")))
 
 # Chronological source-year split anchors (hours in UTC)
@@ -24,7 +25,11 @@ ARCH_GROUPS = ("B3", "B0", "B0-L", "FLAT-P", "MM-P", "B3-Z")
 # Unified RL & VecNormalize protocol
 GAMMA = 0.975431
 FULL_STEPS = 438_000
+PPO_STEPS = 876_000       # Audited Wave 3b PPO budget (actual rollout ceiling: 876,544 steps)
+FT10_STEPS = 43_800
+FT20_STEPS = 87_600
 EVAL_FREQ = 8_760
+FT_EVAL_FREQ = 4_380
 HEAD_ARCH = [256, 512, 512, 256]
 ACTIONS = [round(float(a), 6) for a in np.linspace(-1.0, 1.0, 17)]
 IDLE_ACTION = 8
@@ -156,15 +161,26 @@ def resolve_data_paths(market: str, year: int, data_root=None):
         base / market / "\u5904\u7406\u540e\u6570\u636e" / str(year),
         base / market,
     ]
-    folder = next((c for c in candidates if c.is_dir()), candidates[0])
+    if market == "DE":
+        expected_main = f"all_data_{year}.csv"
+    elif market == "AB":
+        expected_main = f"alberta_{year}_electricity_final.csv"
+    else:
+        raise ValueError(f"Unsupported market: {market}")
+    folder = next(
+        (c for c in candidates if (c / expected_main).is_file()),
+        next((c for c in candidates if c.is_dir()), candidates[0]),
+    )
     if market == "DE":
         main_csv = folder / f"all_data_{year}.csv"
+        bundled_dir = REPO_ROOT / "data" / "DE" / str(year)
         demand_candidates = [
             folder / f"ind_demand_shift_{year}.csv",
             folder / f"demand_{year}.csv",
+            bundled_dir / f"ind_demand_shift_{year}.csv",
+            bundled_dir / f"demand_{year}.csv",
         ]
-        demand_csv = next((p for p in demand_candidates if p.is_file()), demand_candidates[-1 if year == 2025 else 0])
+        demand_csv = next((p for p in demand_candidates if p.is_file()), demand_candidates[1 if year == 2025 else 0])
         return main_csv, demand_csv
     if market == "AB":
         return (folder / f"alberta_{year}_electricity_final.csv",)
-    raise ValueError(f"Unsupported market: {market}")

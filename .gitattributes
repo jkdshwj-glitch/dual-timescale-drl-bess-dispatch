@@ -1,0 +1,9 @@
+# Enforce LF line endings and preserve exact byte SHA256 hashes of bundled CSVs & JSON scalers/manifests across OSes
+* text=auto eol=lf
+*.csv -text
+*.json -text
+*.py text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.txt text eol=lf
+*.lock text eol=lf

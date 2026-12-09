@@ -102,3 +102,11 @@ EXTRACTORS_DE = {
     "DE-B0": B0ExtractorDE,
     "DE-B0-L": B0LongExtractor,
 }
+
+# Production checkpoint deserialization aliases (`models_r3` / legacy `models`)
+B0Extractor = B0ExtractorDE
+B3Extractor = B3ExtractorDE
+FlatPExtractor = FlatPExtractorDE
+MMPExtractor = MMPExtractorDE
+_Fuse = _FuseDE
+EXTRACTORS = EXTRACTORS_DE

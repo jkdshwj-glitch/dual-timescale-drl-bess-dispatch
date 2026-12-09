@@ -1,0 +1,15 @@
+﻿domain,group,obs_dim,online_q_params,extractor_params,online_plus_target_params,source_path
+DE,DE-B0,40,540433,0,1080866,D:/论文/实验_德国B3结构归因_20261112/code_r3_post/config_r3.py
+DE,DE-B3,332,570097,23520,1140194,D:/论文/实验_德国B3结构归因_20261112/code_r3_post/config_r3.py
+DE,DE-FLAT-P,332,570064,23487,1140128,D:/论文/实验_德国B3结构归因_20261112/code_r3_post/config_r3.py
+DE,DE-MM-P,332,570092,23515,1140184,D:/论文/实验_德国B3结构归因_20261112/code_r3_post/config_r3.py
+DE,DE-B3-Z,332,570097,23520,1140194,D:/论文/实验_德国B3结构归因_20261112/code_r3_post/config_r3.py
+AB,AB-B0,32,538385,0,1076770,D:/论文/实验_阿尔伯塔B3结构与冻结外测_20261112/code_ab/config_ab.py
+AB,AB-B3,228,567921,21344,1135842,D:/论文/实验_阿尔伯塔B3结构与冻结外测_20261112/code_ab/config_ab.py
+AB,AB-FLAT-P,228,568030,21453,1136060,D:/论文/实验_阿尔伯塔B3结构与冻结外测_20261112/code_ab/config_ab.py
+AB,AB-MM-P,228,567949,21372,1135898,D:/论文/实验_阿尔伯塔B3结构与冻结外测_20261112/code_ab/config_ab.py
+AB,AB-B3-Z,228,567921,21344,1135842,D:/论文/实验_阿尔伯塔B3结构与冻结外测_20261112/code_ab/config_ab.py
+AB_different_protocol,T_RAW,231,575185,28608,1150370,D:/论文/实验_TCN_CNN冻结补测_20261120/snapshots/tcn/config_tcn.py
+AB_different_protocol,C_RAW,231,573385,26808,1146770,D:/论文/实验_TCN_CNN冻结补测_20261120/snapshots/cnn/config_tcn.py
+DE,DE-B0-L,240,591633,0,1183266,D:/论文/实验_B0-L长历史堆叠与B3对比_20261118/code/config.py
+AB,AB-B0-L,192,579345,0,1158690,D:/论文/实验_B0-L长历史堆叠与B3对比_20261118/code/config.py

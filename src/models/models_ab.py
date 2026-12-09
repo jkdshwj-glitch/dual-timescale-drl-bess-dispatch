@@ -85,3 +85,12 @@ EXTRACTORS_AB = {
     "AB-B0": B0ExtractorAB,
     "AB-B0-L": B0LongExtractor,
 }
+
+# Production checkpoint deserialization aliases (`models_ab`)
+B0Extractor = B0ExtractorAB
+B3Extractor = B3ExtractorAB
+FlatPExtractor = FlatPExtractorAB
+MMPExtractor = MMPExtractorAB
+Fuse = _FuseAB
+split = _split
+EXTRACTORS = EXTRACTORS_AB

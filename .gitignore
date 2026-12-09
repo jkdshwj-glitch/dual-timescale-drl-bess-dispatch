@@ -1,0 +1,32 @@
+# Byte-compiled / caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Reproduction & training outputs (never commit local runs or release archives)
+outputs/
+artifacts/
+release_dist/
+
+# Non-redistributable / externally fetched datasets (keep bundled synthetic demand CSVs tracked!)
+data/raw/
+data/DE/*/all_data_*.csv
+data/AB/*/*.csv
+
+# Large binaries & archives (keep manifests/ and reference/ tracked!)
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.pkl
+*.npz
+
+# OS metadata
+.DS_Store
+Thumbs.db

@@ -99,9 +99,10 @@ class BatteryDispatchEnvDE(gym.Env):
             action_idx=action_idx, action=a, actual_action=float(actual),
             flow=float(flow), soc_before=soc_before, soc_after=soc_after,
             cash=float(cash), degr_cost=float(degr_cost),
-            reward_econ=float(reward_econ), soc_pen=float(soc_pen),
-            corr_pen=float(corr_pen), reward_env=float(reward),
-            reward_raw=float(reward_econ),
+            reward_econ=float(reward_econ), u_soc=u_soc, u_corr=u_corr,
+            lambda_soc=self.lambda_soc, lambda_corr=self.lambda_corr,
+            soc_pen=float(soc_pen), corr_pen=float(corr_pen),
+            reward_env=float(reward), reward_raw=float(reward_econ),
         )
         self.ledger.append(entry)
         if self.on_step is not None:

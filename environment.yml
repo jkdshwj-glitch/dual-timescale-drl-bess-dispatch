@@ -1,0 +1,21 @@
+name: bess-dual-timescale-drl
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.9
+  - pip<24.1
+  - setuptools=65.5.0
+  - wheel=0.38.4
+  - pip:
+      - --no-build-isolation
+      - numpy==1.23.5
+      - pandas==1.5.3
+      - scipy==1.9.1
+      - torch==2.4.0
+      - gym==0.21.0
+      - stable-baselines3==1.7.0
+      - cloudpickle==2.2.1
+      - pytz>=2022.1

@@ -6,9 +6,23 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from src.config_protocol import DATA_ROOT, TRAIN_END, VAL_END, YEARS, hours_in_year, resolve_data_paths
+from src.config_protocol import DATA_ROOT, REPO_ROOT, TRAIN_END, VAL_END, YEARS, hours_in_year, resolve_data_paths
 from src.features_de import FeaturesDE, FrozenFeaturesDE
 from src.features_ab import fit_scaling as fit_scaling_ab, FrozenFeaturesAB
+
+# Expected annual mean pool_price (CAD/MWh) in processed inputs (DE already includes fixed 1.45 EUR->CAD).
+# Used strictly to detect accidental double EUR->CAD (x1.45) conversion on already-converted inputs.
+EXPECTED_PRICE_MEAN_CAD = {
+    ("DE", 2021): 140.43,
+    ("DE", 2022): 341.40,
+    ("DE", 2023): 137.98,
+    ("DE", 2024): 113.84,
+    ("DE", 2025): 129.53,
+    ("AB", 2021): 101.75,
+    ("AB", 2022): 162.57,
+    ("AB", 2023): 133.71,
+    ("AB", 2024): 62.78,
+}
 
 
 def file_sha256(path) -> str:
@@ -58,6 +72,14 @@ def _load_cached_df(market: str, year: int, root_str: str) -> pd.DataFrame:
     numeric = [c for c in needed if c != "Date"]
     if not np.isfinite(df[numeric].to_numpy(np.float64)).all():
         raise ValueError(f"{market} {year}: non-finite hourly values detected")
+    obs_mean = float(df["pool_price"].to_numpy(np.float64).mean())
+    ref_mean = EXPECTED_PRICE_MEAN_CAD.get((market, year))
+    if ref_mean is not None and abs(obs_mean - ref_mean * 1.45) < 3.0:
+        raise ValueError(
+            f"{market} {year}: pool_price mean ({obs_mean:.2f} CAD/MWh) matches 1.45x expected "
+            f"CAD mean ({ref_mean:.2f} CAD/MWh). Processed pool_price is ALREADY in CAD/MWh; "
+            f"do NOT apply the 1.45 EUR->CAD factor a second time."
+        )
     return df
 
 
@@ -133,3 +155,21 @@ def make_features(market: str, year: int, scaler: dict, data_root=None):
         raise ValueError("Scaler fit bounds violate the frozen H_train = [0, 5088) protocol")
     df = load_dataset(market, int(year), data_root)
     return FrozenFeaturesDE(df, scaler) if market == "DE" else FrozenFeaturesAB(df, scaler)
+
+
+def data_fingerprint(market: str, year: int, data_root=None) -> dict:
+    return {p.name: file_sha256(p) for p in resolve_data_paths(market, year, data_root)}
+
+
+def source_statistics(market: str, year: int, data_root=None) -> dict:
+    price = load_dataset(market, year, data_root)["pool_price"].to_numpy(np.float64)
+    train = price[:TRAIN_END]
+    spread = np.ptp(train.reshape(-1, 24), axis=1)
+    val_spread = np.ptp(price[TRAIN_END:VAL_END].reshape(-1, 24), axis=1)
+    return dict(
+        src_train_spread_mean=float(spread.mean()),
+        src_train_spread_med=float(np.median(spread)),
+        src_train_price_mean=float(train.mean()),
+        src_train_neg_pct=float((train < 0).mean() * 100.0),
+        val_spread_mean=float(val_spread.mean()),
+    )
