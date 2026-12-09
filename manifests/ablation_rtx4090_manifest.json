@@ -48,7 +48,8 @@
         "checkpoints": 140,
         "groups": "AB-B0, AB-B3, AB-FLAT-P, AB-MM-P, AB-B3-Z (50 runs) + AB-B0-L (10 runs) + AB-MM-P-Z (10 runs)",
         "archive_mb": 1235.67,
-        "sha256": "86fccdca8c11e288295e0007cc147d5da4bb6c7b08922c401c2052da7e9e3194"
+        "sha256": "86fccdca8c11e288295e0007cc147d5da4bb6c7b08922c401c2052da7e9e3194",
+        "download_url": "https://github.com/jkdshwj-glitch/dual-timescale-drl-bess-dispatch/releases/download/v1.0.0/bess_drl_rtx4090_ablation_AB_70runs.tar.gz"
       },
       {
         "filename": "bess_drl_rtx4090_ablation_DE_60runs.tar.gz",
@@ -57,13 +58,14 @@
         "checkpoints": 110,
         "groups": "DE-B0, DE-B3 2022/2023 (20 runs) + DE-FLAT-P, DE-MM-P, DE-B3-Z 2022/2023 (30 runs) + DE-B0-L 2022 (5 runs) + DE-MM-P-Z 2022 (5 runs)",
         "archive_mb": 1016.41,
-        "sha256": "fd4e6ec501252ea6ecab2d16f0f35f51ed5b94e21c5a3b2d66393fa9993efffb"
+        "sha256": "fd4e6ec501252ea6ecab2d16f0f35f51ed5b94e21c5a3b2d66393fa9993efffb",
+        "download_url": "https://github.com/jkdshwj-glitch/dual-timescale-drl-bess-dispatch/releases/download/v1.0.0/bess_drl_rtx4090_ablation_DE_60runs.tar.gz"
       }
     ],
     "frozen_model_checkpoints_status": {
-      "DE_2022_AND_2023_ALL_7_GROUPS": "60 runs (110 unmodified .zip checkpoints + scaling.npz + evaluations + results) retrieved from RTX 4090 server and packaged into bess_drl_rtx4090_ablation_DE_60runs.tar.gz (staged locally pending public upload). Note: DE 2025 was never scheduled for B0-L in the original protocol and remains N/A in Table 7 / Fig. 7b / Table S18.",
-      "AB_2022_ALL_7_GROUPS": "70 runs (140 unmodified .zip checkpoints + scaling.npz + evaluations + results) retrieved from RTX 4090 server and packaged into bess_drl_rtx4090_ablation_AB_70runs.tar.gz (staged locally pending public upload).",
-      "hosting_status": "STAGED_LOCALLY_PENDING_PUBLIC_UPLOAD"
+      "DE_2022_AND_2023_ALL_7_GROUPS": "60 runs (110 unmodified .zip checkpoints + scaling.npz + evaluations + results) published on GitHub Release v1.0.0 (https://github.com/jkdshwj-glitch/dual-timescale-drl-bess-dispatch/releases/download/v1.0.0/bess_drl_rtx4090_ablation_DE_60runs.tar.gz). Note: DE 2025 was never scheduled for B0-L in the original protocol and remains N/A in Table 7 / Fig. 7b / Table S18.",
+      "AB_2022_ALL_7_GROUPS": "70 runs (140 unmodified .zip checkpoints + scaling.npz + evaluations + results) published on GitHub Release v1.0.0 (https://github.com/jkdshwj-glitch/dual-timescale-drl-bess-dispatch/releases/download/v1.0.0/bess_drl_rtx4090_ablation_AB_70runs.tar.gz).",
+      "hosting_status": "PUBLISHED_ON_GITHUB_RELEASES_V1.0.0"
     },
     "local_verification_performed": {
       "windows_short_path_unpack_pass": true,
@@ -116,7 +118,7 @@
     },
     "reproduction_track_classification": {
       "Track_A_table_reconstruction": "SUPPORTED_AND_VERIFIED (exact reconstruction of Table 7 and Tables S18-S20 from bundled per-seed evaluation tables)",
-      "Track_B_frozen_weight_inference": "WEIGHTS_ARCHIVED_AND_SPOT_VERIFIED (all 130 runs / 250 checkpoints packaged into 2 release bundles staged locally pending public upload; 14/14 cohorts DQN.load verified and 6 representative cohorts replayed within <= 1.51e-09 CAD)",
+      "Track_B_frozen_weight_inference": "WEIGHTS_PUBLISHED_AND_SPOT_VERIFIED (all 130 runs / 250 checkpoints publicly hosted on GitHub Release v1.0.0 [https://github.com/jkdshwj-glitch/dual-timescale-drl-bess-dispatch/releases/tag/v1.0.0]; 14/14 cohorts DQN.load verified and 6 representative cohorts replayed within <= 1.51e-09 CAD)",
       "Track_C_from_scratch_training": "CODE_PROVIDED (`python train.py --market {DE,AB} --source-year 2022 --algo dqn --group {B0,B0-L,FLAT-P,B3-Z,MM-P,B3}`), requires RTX 4090 / PyTorch 2.4.0+cu121 for hardware parity"
     }
   }

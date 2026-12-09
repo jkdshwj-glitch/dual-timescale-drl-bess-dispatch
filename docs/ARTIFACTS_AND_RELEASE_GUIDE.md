@@ -5,7 +5,8 @@ To keep regular Git clones fast and well within GitHub's `100 MB` per-file / `2 
 - Exact per-file `SHA256` fingerprints for all `130` protocol-isolated NVIDIA RTX 4090 ablation runs (`250` checkpoints across all 7 groups `B0`, `B0-L`, `FLAT-P`, `B3-Z`, `MM-P`, `B3`, `MM-P-Z` for Main Table 7 and Tables S18–S20) are tracked in [`../manifests/ablation_rtx4090_manifest.json`](../manifests/ablation_rtx4090_manifest.json) and [`../manifests/ablation_rtx4090_checkpoints.csv`](../manifests/ablation_rtx4090_checkpoints.csv).
 - Exact release-bundle filenames and `SHA256` checksums are tracked in [`../manifests/release_bundles_manifest.json`](../manifests/release_bundles_manifest.json) and [`../manifests/RELEASE_SHA256SUMS.txt`](../manifests/RELEASE_SHA256SUMS.txt).
 
-> **Current Public Hosting Status (`STAGED_LOCALLY_PENDING_PUBLIC_UPLOAD`)**: All `10` complete paper archive volumes (`8` primary 460-run volumes [`7.875 GB`] + `2` RTX 4090 ablation volumes [`2.200 GB`] = `10.075 GB` total, every volume `< 1.44 GB`) plus the optional `119.41 MB` 8-run smoke subset and `SHA256SUMS.txt` have been packaged, Windows-path verified, and checksummed locally, and are ready for upload to **Zenodo** (archival DOI) and/or **GitHub Releases** (`v1.0.0`) upon final release publication.
+> **Public Hosting Status (`PUBLISHED_ON_GITHUB_RELEASES_V1.0.0`)**: All `10` complete paper archive volumes (`8` primary 460-run volumes [`7.875 GB`] + `2` RTX 4090 ablation volumes [`2.200 GB`] = `10.075 GB` total, every volume `< 1.44 GB`) plus the optional `119.41 MB` 8-run smoke subset, `SHA256SUMS.txt`, and `release_bundles_manifest.json` are **publicly hosted on GitHub Release `v1.0.0`**:  
+> `https://github.com/jkdshwj-glitch/dual-timescale-drl-bess-dispatch/releases/tag/v1.0.0`
 
 ---
 
