@@ -69,7 +69,7 @@ Rather than assuming invariance from small cohort-mean differences, **all `4,632
 | **Main Table 3 / `T3` (`table_T3_pareto_lifecycle.csv`)** | `156` displayed cells across 3 horizons | **`0`** | `0` | `0` paradigm rankings | `max |Δmean| = 0.0079 kCAD` |
 | **Canonical `T4` (`table_T4_cross_algo_DRL.csv`)** | `2,304` displayed cells (`0.1 kCAD` / `0.1%`) | **`15`** (`0.65%`, `.x5` boundary shifts) | `0` | `0` rankings | `max |Δmean| = 0.0815 kCAD` |
 | **Main Table 6 & Fig. 6 (`36` three-algo `B3 - B0` rows)** | `36` rows (`mean_diff`, `ttest_p`, `signflip_p`, `*`/`†`) | **`1`** (`DE 2021 DQN selected` `ttest_p`: `0.844 -> 0.845`) | **`0`** (`17/18` sel, `18/18` ckpt50 unchanged) | **`0`** (`*`/`†` markers & all `signflip_p` exact `0.0` diff) | `max |Δdiff| = 0.0259 kCAD`; `max |Δsignflip_p| = 0.0` |
-| **Preregistered Ledger (`84` rows, Tables S4 & S7)** | `84` rows × 5 displayed fields (`diff`, `p`, Holm `p`) | **`0`** | **`0`** | **`0`** (`α=0.05` & `n=5` `0.0625` all unchanged) | `max |Δdiff| = 0.0329 kCAD`; `max |Δsignflip_p| = 0.0`; `max |Δholm_sf| = 0.0` |
+| **Five-Family Holm Ledger (`84` rows, Tables S4 & S7)** | `84` rows × 5 displayed fields (`diff`, `p`, Holm `p`) | **`0`** | **`0`** | **`0`** (`α=0.05` & `n=5` `0.0625` all unchanged) | `max |Δdiff| = 0.0329 kCAD`; `max |Δsignflip_p| = 0.0`; `max |Δholm_sf| = 0.0` |
 
 ### Complete List of All Displayed `.x5` Rounding-Boundary Shifts (Direct Recomputation)
 

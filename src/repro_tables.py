@@ -157,7 +157,7 @@ def _write_csv(path: Path, rows: list, fields: list) -> Path:
 
 
 def rebuild_all_tables(artifacts_root: Path, data_root: Path, output_dir: Path, verify_hourly_ledgers: bool = True) -> dict:
-    """Rebuild canonical T1-T4, preregistered 84-row ledger, and paper Tables 1, 3, 4, 5, 6, 7, 8."""
+    """Rebuild canonical T1-T4, 84-row five-family Holm ledger, and paper Tables 1, 3, 4, 5, 6, 7, 8."""
     artifacts_root = Path(artifacts_root)
     output_dir = Path(output_dir)
     rebuilt_dir = output_dir / "rebuilt_tables"
@@ -439,7 +439,7 @@ def rebuild_all_tables(artifacts_root: Path, data_root: Path, output_dir: Path, 
     ]
     _write_csv(rebuilt_dir / "table_T4_cross_algo_DRL.csv", t4_rows, t4_fields)
 
-    # 5. Canonical Preregistered 84-row comparisons (Supplementary Tables S4 & S7)
+    # 5. Canonical five-family Holm-Bonferroni 84-row comparisons (Supplementary Tables S4 & S7)
     def seed_values(m, a, g, s, t=None, w="full", c="selected", exclude=()):
         grouped = defaultdict(list)
         for r in analysis_raw:

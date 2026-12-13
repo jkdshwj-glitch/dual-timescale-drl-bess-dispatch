@@ -4,7 +4,7 @@ Supports four distinct, strictly separated reproduction workflows:
   1. `verify`         : Check presence and SHA256 fingerprints of 9-year input datasets,
                         frozen source-year scalers, and frozen model/ledger artifacts.
   2. `rebuild-tables` : [Track A - Ledger Reconstruction] Rebuild canonical T1-T4, 84-row
-                        preregistered statistical ledger, and paper Tables 4 & 6 directly from
+                        five-family Holm-Bonferroni statistical ledger, and paper Tables 4 & 6 directly from
                         existing dispatch ledgers and compare cell-by-cell against `reference/`.
   3. `eval-frozen`    : [Track B - Frozen Model & Baseline Re-Evaluation] Re-execute frozen
                         checkpoints (`selected`, `ckpt50`)
