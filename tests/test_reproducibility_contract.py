@@ -2,6 +2,7 @@
 import csv
 import io
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -21,7 +22,7 @@ if str(REPO_ROOT) not in sys.path:
 import src.compat  # noqa: F401
 from src import config_protocol as C
 from src.baselines.oracle_dp import solve_dp
-from src.datasets import EXPECTED_PRICE_MEAN_CAD, file_sha256, load_scaler, scaler_sha256
+from src.datasets import file_sha256, load_scaler, scaler_sha256
 from src.models.extractors import get_extractor
 from src.physics_numpy import transition
 
@@ -97,18 +98,22 @@ class TestReproducibilityContract(unittest.TestCase):
             self.assertEqual(file_sha256(p), item["sha256"])
 
     def test_manifests_and_reference_tables_integrity(self):
-        runs_m = json.loads((REPO_ROOT / "manifests" / "runs_manifest_460.json").read_text(encoding="utf-8"))
-        self.assertEqual(runs_m["total_runs"], 460)
-        self.assertEqual(runs_m["rl_runs"], 442)
+        runs_m = json.loads((REPO_ROOT / "manifests" / "runs_manifest_368.json").read_text(encoding="utf-8"))
+        self.assertEqual(runs_m["total_runs"], 368)
+        self.assertEqual(runs_m["rl_runs"], 350)
         self.assertEqual(runs_m["baseline_runs"], 18)
-        self.assertEqual(runs_m["total_checkpoint_zips"], 1068)
+        self.assertEqual(runs_m["total_checkpoint_zips"], 700)
 
-        with (REPO_ROOT / "manifests" / "evaluations_manifest_460.csv").open("r", encoding="utf-8") as f:
+        with (REPO_ROOT / "manifests" / "evaluations_manifest_368.csv").open("r", encoding="utf-8") as f:
             n_evals = sum(1 for _ in csv.DictReader(f))
+        self.assertEqual(n_evals, 4632)
         self.assertEqual(n_evals, runs_m["total_evaluation_rows"])
 
-        prereg = pd.read_csv(REPO_ROOT / "reference" / "tables_460" / "preregistered_comparisons.csv")
-        self.assertEqual(len(prereg), 136)
+        prereg = pd.read_csv(REPO_ROOT / "reference" / "tables_368" / "preregistered_comparisons.csv")
+        self.assertEqual(len(prereg), 84)
+
+        tab6 = pd.read_csv(REPO_ROOT / "reference" / "analysis_368" / "A_three_family_B3_vs_B0_selected_and_ckpt50.csv")
+        self.assertEqual(len(tab6), 36)
 
         with (REPO_ROOT / "manifests" / "ablation_rtx4090_checkpoints.csv").open("r", encoding="utf-8") as f:
             n_rtx = sum(1 for _ in csv.DictReader(f))
@@ -116,8 +121,8 @@ class TestReproducibilityContract(unittest.TestCase):
 
         rel_m = json.loads((REPO_ROOT / "manifests" / "release_bundles_manifest.json").read_text(encoding="utf-8"))
         sums_lines = [ln.strip() for ln in (REPO_ROOT / "manifests" / "RELEASE_SHA256SUMS.txt").read_text(encoding="utf-8").splitlines() if ln.strip()]
-        self.assertEqual(len(rel_m["bundles"]), 11)
-        self.assertEqual(len(sums_lines), 11)
+        self.assertEqual(len(rel_m["bundles"]), 10)
+        self.assertEqual(len(sums_lines), 10)
         for b, ln in zip(rel_m["bundles"], sums_lines):
             self.assertEqual(ln, f"{b['sha256']}  {b['filename']}")
 
@@ -133,14 +138,16 @@ class TestReproducibilityContract(unittest.TestCase):
             total += float(r[0])
         self.assertAlmostEqual(total, res["trajectory_raw"], places=8)
 
-    def test_no_personal_machine_paths_in_tracked_code_and_docs(self):
-        forbidden_tokens = ("34972", "liangyuanqi", "wuyou", "219.224.3.78", "153.0.134.134", "Desktop\\papers", "D:\\论文")
+    def test_no_personal_machine_paths_or_ppo_traces_in_tracked_files(self):
+        forbidden_tokens = ("Users\\34972", "Users/34972", "liangyuanqi", "wuyou", "219.224.3.78", "153.0.134.134", "Desktop\\papers", "D:\\论文")
+        ppo_regex = re.compile(r"\bppo\b|ppo@|wave3b|selected_438k|selected_876k|460-run|tables_460|analysis_460|runs_manifest_460|evaluations_manifest_460|AUDIT_REPORT_460|audit_summary_460", re.IGNORECASE)
         scan_roots = [
             REPO_ROOT / "src",
             REPO_ROOT / "scripts",
             REPO_ROOT / "docs",
             REPO_ROOT / "environment",
             REPO_ROOT / "manifests",
+            REPO_ROOT / "reference",
             REPO_ROOT / "reports",
             REPO_ROOT / "data" / "README.md",
             REPO_ROOT / "README.md",
@@ -155,6 +162,8 @@ class TestReproducibilityContract(unittest.TestCase):
                 txt = fp.read_text(encoding="utf-8", errors="ignore")
                 for tok in forbidden_tokens:
                     self.assertNotIn(tok, txt, f"Forbidden personal path token '{tok}' found in {fp}")
+                m = ppo_regex.search(txt)
+                self.assertIsNone(m, f"Forbidden stale PPO/460 token '{m.group(0) if m else ''}' found in {fp}")
 
     def test_verify_never_passes_when_missing_or_corrupted_or_size_only(self):
         import reproduce
@@ -177,17 +186,17 @@ class TestReproducibilityContract(unittest.TestCase):
             rep = json.loads((out / "verify_report.json").read_text(encoding="utf-8"))
             self.assertNotEqual(rc, 0)
             self.assertEqual(rep["status"], "FAIL")
-            self.assertFalse(rep["full_460_suite_verified"])
+            self.assertFalse(rep["full_368_suite_verified"])
             self.assertEqual(rep["sha256_mode"], "full_sha256")
-            self.assertEqual(rep["production_460_artifacts"]["runs_missing_count"], 460)
-            self.assertEqual(rep["production_460_artifacts"]["checkpoints_missing_count"], 1068)
+            self.assertEqual(rep["production_368_artifacts"]["runs_missing_count"], 368)
+            self.assertEqual(rep["production_368_artifacts"]["checkpoints_missing_count"], 700)
 
             # 2. Default verify parser enables full SHA256 (fast_size_only=False)
             parsed = reproduce.build_parser().parse_args(["verify"])
             self.assertFalse(parsed.fast_size_only)
 
             # 3. Scoped subset with missing checkpoint MUST fail even if run_meta exists
-            runs_m = json.loads((REPO_ROOT / "manifests" / "runs_manifest_460.json").read_text(encoding="utf-8"))
+            runs_m = json.loads((REPO_ROOT / "manifests" / "runs_manifest_368.json").read_text(encoding="utf-8"))
             sample_rl = next(r for r in runs_m["runs"] if r["kind"] != "baseline")
             rdir = empty_art / sample_rl["rel_run_dir"]
             rdir.mkdir(parents=True, exist_ok=True)
@@ -201,14 +210,14 @@ class TestReproducibilityContract(unittest.TestCase):
             rep_sub = json.loads((out / "sub" / "verify_report.json").read_text(encoding="utf-8"))
             self.assertNotEqual(rc_sub, 0)
             self.assertEqual(rep_sub["status"], "FAIL")
-            self.assertFalse(rep_sub["full_460_suite_verified"])
-            self.assertGreater(rep_sub["production_460_artifacts"]["checkpoints_missing_count"], 0)
-            self.assertGreater(rep_sub["production_460_artifacts"]["run_scalers_missing_count"], 0)
+            self.assertFalse(rep_sub["full_368_suite_verified"])
+            self.assertGreater(rep_sub["production_368_artifacts"]["checkpoints_missing_count"], 0)
+            self.assertGreater(rep_sub["production_368_artifacts"]["run_scalers_missing_count"], 0)
 
     def test_resume_cache_fingerprint_invalidates_on_any_change(self):
         import reproduce
 
-        runs_m = json.loads((REPO_ROOT / "manifests" / "runs_manifest_460.json").read_text(encoding="utf-8"))
+        runs_m = json.loads((REPO_ROOT / "manifests" / "runs_manifest_368.json").read_text(encoding="utf-8"))
         sample_rl = next(r for r in runs_m["runs"] if r["run_id"] == "wave1_AB_dqn_B3_src2022_seed101")
         expected_lookup = reproduce._load_expected_eval_lookup()
         code_fp = reproduce._compute_code_fingerprint()
@@ -275,7 +284,7 @@ class TestReproducibilityContract(unittest.TestCase):
 
     def test_published_audit_and_stack_docs_are_consistent(self):
         stack = json.loads((REPO_ROOT / "environment" / "server-training-stack.json").read_text(encoding="utf-8"))
-        audit = json.loads((REPO_ROOT / "reports" / "audit_summary_460.json").read_text(encoding="utf-8"))
+        audit = json.loads((REPO_ROOT / "reports" / "audit_summary_368.json").read_text(encoding="utf-8"))
         local_env = stack["local_frozen_verification_environment"]
         self.assertNotIn("cross_platform_frozen_eval_max_diff_cad", local_env)
         tb_stack = local_env["track_b_frozen_eval_audit"]

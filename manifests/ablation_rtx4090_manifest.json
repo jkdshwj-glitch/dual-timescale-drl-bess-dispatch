@@ -3,11 +3,11 @@
   "cohort_name": "Protocol-Isolated Controlled Architecture & Interaction Ablation (DQN, Source Years 2022/2023, NVIDIA RTX 4090)",
   "affected_paper_tables": [
     "Main Table 7 (tab:ablation)",
-    "Supplementary Table S18 (tab:s6_allwin)",
-    "Supplementary Table S19 (tab:s6_b0l)",
-    "Supplementary Table S20 (tab:s6_inter)"
+    "Supplementary Table S17 (tab:s6_allwin)",
+    "Supplementary Table S18 (tab:s6_b0l)",
+    "Supplementary Table S19 (tab:s6_inter)"
   ],
-  "isolation_notice": "Executed on NVIDIA RTX 4090 (Ada Lovelace) and strictly isolated from the 460-run 4x RTX 3090 production suite.",
+  "isolation_notice": "Executed on NVIDIA RTX 4090 (Ada Lovelace) and strictly isolated from the 368-run 4x RTX 3090 production suite.",
   "groups": {
     "AB": [
       "AB-B0",
@@ -63,7 +63,7 @@
       }
     ],
     "frozen_model_checkpoints_status": {
-      "DE_2022_AND_2023_ALL_7_GROUPS": "60 runs (110 unmodified .zip checkpoints + scaling.npz + evaluations + results) published on GitHub Release v1.0.0 (https://github.com/jkdshwj-glitch/dual-timescale-drl-bess-dispatch/releases/download/v1.0.0/bess_drl_rtx4090_ablation_DE_60runs.tar.gz). Note: DE 2025 was never scheduled for B0-L in the original protocol and remains N/A in Table 7 / Fig. 7b / Table S18.",
+      "DE_2022_AND_2023_ALL_7_GROUPS": "60 runs (110 unmodified .zip checkpoints + scaling.npz + evaluations + results) published on GitHub Release v1.0.0 (https://github.com/jkdshwj-glitch/dual-timescale-drl-bess-dispatch/releases/download/v1.0.0/bess_drl_rtx4090_ablation_DE_60runs.tar.gz). Note: DE 2025 was never scheduled for B0-L in the original protocol and remains N/A in Table 7 / Fig. 7b / Table S17.",
       "AB_2022_ALL_7_GROUPS": "70 runs (140 unmodified .zip checkpoints + scaling.npz + evaluations + results) published on GitHub Release v1.0.0 (https://github.com/jkdshwj-glitch/dual-timescale-drl-bess-dispatch/releases/download/v1.0.0/bess_drl_rtx4090_ablation_AB_70runs.tar.gz).",
       "hosting_status": "PUBLISHED_ON_GITHUB_RELEASES_V1.0.0"
     },
@@ -117,7 +117,7 @@
       "full_130_run_rtx4090_replay_status": "SPOT_VERIFIED_6_COHORTS_ONLY (full 130-run RTX 4090 replay not re-executed; all 130 runs archived with original per-seed evaluation JSONs)"
     },
     "reproduction_track_classification": {
-      "Track_A_table_reconstruction": "SUPPORTED_AND_VERIFIED (exact reconstruction of Table 7 and Tables S18-S20 from bundled per-seed evaluation tables)",
+      "Track_A_table_reconstruction": "SUPPORTED_AND_VERIFIED (exact reconstruction of Table 7 and Tables S17-S19 from bundled per-seed evaluation tables)",
       "Track_B_frozen_weight_inference": "WEIGHTS_PUBLISHED_AND_SPOT_VERIFIED (all 130 runs / 250 checkpoints publicly hosted on GitHub Release v1.0.0 [https://github.com/jkdshwj-glitch/dual-timescale-drl-bess-dispatch/releases/tag/v1.0.0]; 14/14 cohorts DQN.load verified and 6 representative cohorts replayed within <= 1.51e-09 CAD)",
       "Track_C_from_scratch_training": "CODE_PROVIDED (`python train.py --market {DE,AB} --source-year 2022 --algo dqn --group {B0,B0-L,FLAT-P,B3-Z,MM-P,B3}`), requires RTX 4090 / PyTorch 2.4.0+cu121 for hardware parity"
     }

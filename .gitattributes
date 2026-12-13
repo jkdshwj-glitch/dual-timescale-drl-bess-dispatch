@@ -2,6 +2,8 @@
 * text=auto eol=lf
 *.csv -text
 *.json -text
+src/environments/storage_model.py -text
+src/environments/grid_model.py -text
 *.py text eol=lf
 *.md text eol=lf
 *.yml text eol=lf

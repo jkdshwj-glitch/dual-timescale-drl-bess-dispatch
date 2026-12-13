@@ -1,6 +1,6 @@
-# 460-Run Cross-Platform Reproducibility Audit Report
+# 368-Run Cross-Platform Reproducibility Audit Report
 
-This publishable audit summary records the empirical verification results of the locked 460-run production benchmark on a cross-platform Windows 10 x86_64 CPU evaluation environment (`Python 3.9.13`, `PyTorch 2.5.1+cu121`, `SB3 1.7.0`, `Gym 0.21.0`, `NumPy 1.21.5`, `Pandas 1.4.4`, `SciPy 1.9.1`) against the original Ubuntu 22.04 `4 x NVIDIA RTX 3090` CUDA (`Python 3.9.23`, `PyTorch 2.4.0+cu121`) reference archive. **No reference tables were modified and no comparison tolerances (`1e-8` / `1e-6 CAD`) were relaxed.**
+This publishable audit summary records the empirical verification results of the locked 368-run production benchmark on a cross-platform Windows 10 x86_64 CPU evaluation environment (`Python 3.9.13`, `PyTorch 2.5.1+cu121`, `SB3 1.7.0`, `Gym 0.21.0`, `NumPy 1.21.5`, `Pandas 1.4.4`, `SciPy 1.9.1`) against the original Ubuntu 22.04 `4 x NVIDIA RTX 3090` CUDA (`Python 3.9.23`, `PyTorch 2.4.0+cu121`) reference archive. **No reference tables were modified and no comparison tolerances (`1e-8` / `1e-6 CAD`) were relaxed.**
 
 ---
 
@@ -8,12 +8,12 @@ This publishable audit summary records the empirical verification results of the
 
 | Dimension | Status | Exact Quantitative Scope |
 |---|---|---|
-| **Track A — Ledger Reconstruction (`rebuild-tables`)** | **`PASS`** | `10895/10895` numeric cells match locked `reference/` (`max |diff| = 4.657e-09`); `120` hourly FT `.csv.gz` ledgers reconciled (max identity residual `1.310e-10 CAD`). |
-| **Track B — Frozen Evaluation Execution (`eval-frozen`)** | **`COMPLETED_ZERO_ERRORS`** | `460/460` production runs (`7,456/7,456` evaluation windows) executed with `0` runtime errors, `0` missing artifacts, and `100%` frozen source-year `H_train=[0,5088)` scalers (zero target-year refitting). |
-| **Track B — Strict `<= 1e-6 CAD` Numeric Match** | **`MISMATCH_UNDER_STRICT_1E6`** | **`346/460` runs** (`6,045/7,456` episodes) strictly `<= 1e-6 CAD`; **`114/460` runs** (`1,411/7,456` episodes) exceed `1e-6 CAD` under cross-platform `float32` inference (`24` discrete `DQN`/`Double-DQN` runs + `90` continuous `SAC` runs). Strict gate failure is preserved verbatim. |
-| **Full SHA256 Artifact Integrity (`verify`)** | **`PASS` (local complete archive)** | `14/14` datasets, `9/9` bundled scalers, `460/460` `run_meta.json` & `evaluations.json`, `442/442` per-run `scaler.json` & `candidates.json`, and `1,068/1,068` `.zip` checkpoints verified by full `SHA256`. |
-| **Public Binary Download Availability** | **`PUBLISHED_ON_GITHUB_RELEASES_V1.0.0`** | All `10` complete paper archive volumes (`8` primary 460-run volumes [`7.875 GB`] + `2` complete RTX 4090 ablation volumes [`2.200 GB`, `130` runs / `250` checkpoints]) + `1` optional 8-run smoke subset (`119.41 MB`) and `SHA256SUMS.txt` are publicly hosted and verified at `https://github.com/jkdshwj-glitch/dual-timescale-drl-bess-dispatch/releases/tag/v1.0.0`. |
-| **Track C — From-Scratch Training (`train.py`)** | **`NOT_VERIFIED_FULL_BUDGET`** | Short smoke training verified only; full 460-run retraining (~80 GPU-hours on `4 x RTX 3090`) was not re-executed. |
+| **Track A — Ledger Reconstruction (`rebuild-tables`)** | **`PASS`** | `8395/8395` numeric cells match locked `reference/` (`max |diff| = 4.657e-09`); `120` hourly FT `.csv.gz` ledgers reconciled (max identity residual `1.310e-10 CAD`). |
+| **Track B — Frozen Evaluation Execution (`eval-frozen`)** | **`COMPLETED_ZERO_ERRORS`** | `368/368` production runs (`4,632/4,632` evaluation windows) executed with `0` runtime errors, `0` missing artifacts, and `100%` frozen source-year `H_train=[0,5088)` scalers (zero target-year refitting). |
+| **Track B — Strict `<= 1e-6 CAD` Numeric Match** | **`MISMATCH_UNDER_STRICT_1E6`** | **`254/368` runs** (`3,221/4,632` episodes) strictly `<= 1e-6 CAD`; **`114/368` runs** (`1,411/4,632` episodes) exceed `1e-6 CAD` under cross-platform `float32` inference (`24` discrete `DQN`/`Double-DQN` runs + `90` continuous `SAC` runs). Strict gate failure is preserved verbatim. |
+| **Full SHA256 Artifact Integrity (`verify`)** | **`PASS` (local complete archive)** | `14/14` datasets, `9/9` bundled scalers, `368/368` `run_meta.json` & `evaluations.json`, `350/350` per-run `scaler.json` & `candidates.json`, and `700/700` `.zip` checkpoints verified by full `SHA256`. |
+| **Public Binary Download Availability** | **`PUBLISHED_ON_GITHUB_RELEASES_V1.0.0`** | All `9` complete paper archive volumes (`7` primary 368-run volumes [`6.481 GB`] + `2` complete RTX 4090 ablation volumes [`2.199 GB`, `130` runs / `250` checkpoints]) + `1` optional 7-run smoke subset (`104.19 MB`) and `SHA256SUMS.txt` are publicly hosted and verified at `https://github.com/jkdshwj-glitch/dual-timescale-drl-bess-dispatch/releases/tag/v1.0.0`. |
+| **Track C — From-Scratch Training (`train.py`)** | **`NOT_VERIFIED_FULL_BUDGET`** | Short smoke training verified only; full 368-run retraining (~60 GPU-hours on `4 x RTX 3090`) was not re-executed. |
 
 ---
 
@@ -25,13 +25,11 @@ This publishable audit summary records the empirical verification results of the
 | `wave1` | DQN (`B0`, `B3`) | `110/130` | `20` | `1991/2020` | `4.075e+02` | `0.000e+00` |
 | `wave2` | Periodic FT (`FT-10%`, `FT-20%`) | `80/80` | `0` | `320/320` | `1.164e-10` | `0.000e+00` |
 | `wave3a` | Double-DQN (`B0`, `B3`) | `46/50` | `4` | `736/740` | `1.017e+03` | `0.000e+00` |
-| `wave3b` | PPO@876k (`B0`, `B3`) | `90/90` | `0` | `2760/2760` | `5.821e-11` | `0.000e+00` |
-| `wave3b_preflight` | PPO Preflight (`B0`, `B3`) | `2/2` | `0` | `64/64` | `0.000e+00` | `0.000e+00` |
 | `wave3c` | Continuous SAC (`B0`, `B3`) | `0/90` | `90` | `2/1380` | `1.690e-02` | `8.125e-04` |
 
-- **Exact `<= 1e-6 CAD` cohorts (`100%` strict pass)**: `wave0` (`172/172`), `wave2` FT (`320/320`), `wave3b` + `wave3b_preflight` PPO@876k (`2,824/2,824`).
+- **Exact `<= 1e-6 CAD` cohorts (`100%` strict pass)**: `wave0` (`172/172`) and `wave2` FT (`320/320`).
 - **Continuous `SAC` (`wave3c`, `90/90` runs `> 1e-6 CAD`)**: Every episode executes cleanly (`0` errors) with `max |diff| = 1.690e-02 CAD` (1.69 cents/year), `median |diff| = 8.115e-04 CAD`, and `max relative |diff| = 1.499e-07`, consistent with 8,760-step IEEE-754 `float32` continuous `tanh` policy rounding across `PyTorch 2.4 Linux RTX 3090` vs `PyTorch 2.5 Windows CPU`.
-- **Discrete `DQN` / `Double-DQN` (`24` runs, `33` episodes = `27` distinct rollouts + `6` Q4 slices)**: Complete list of all `114` strict-gate mismatch run IDs is preserved in [`audit_summary_460.json`](audit_summary_460.json).
+- **Discrete `DQN` / `Double-DQN` (`24` runs, `33` episodes = `27` distinct rollouts + `6` Q4 slices)**: Complete list of all `114` strict-gate mismatch run IDs is preserved in [`audit_summary_368.json`](audit_summary_368.json).
 
 ---
 
@@ -62,16 +60,16 @@ Every single one of the `27` distinct discrete mismatching rollouts was stepped 
 
 ## 4. Direct Full Recomputation of Paper Displayed Values, Rankings & Statistical Tests
 
-Rather than assuming invariance from small cohort-mean differences, **all `7,456` locally replayed episode scores across all `460` runs** (including all `24` discrete mismatch runs and all `90` continuous SAC runs) were substituted directly into the canonical table-rebuilding and paired statistical pipeline (`paired_tests`, exact dyadic-integer sign-flip test, and Holm-Bonferroni correction). Full machine-readable output is in [`discrete_paper_impact_recomputation.json`](discrete_paper_impact_recomputation.json).
+Rather than assuming invariance from small cohort-mean differences, **all `4,632` locally replayed episode scores across all `368` runs** (including all `24` discrete mismatch runs and all `90` continuous SAC runs) were substituted directly into the canonical table-rebuilding and paired statistical pipeline (`paired_tests`, exact dyadic-integer sign-flip test, and Holm-Bonferroni correction). Full machine-readable output is in [`discrete_paper_impact_recomputation.json`](discrete_paper_impact_recomputation.json).
 
 | Paper Output / Statistical Audit | Checked Scope | Displayed Rounding Shifts | Sign Flips | Ranking / Significance Flips | Max Numeric Drift |
 |---|---|---:|---:|---:|---|
-| **Main Table 1 (DQN `B3` `selected` transfer matrix)** | All `DE`/`AB` `B3 selected` cells in `T2` | **`0`** | `0` | `0` rankings | `max |Δmean| = 0.0079 kCAD` (`B3 selected`) |
+| **Main Fig. 8 / Tables S8–S9 (DQN `B3` `selected` transfer matrix)** | All `DE`/`AB` `B3 selected` cells in `T2` | **`0`** | `0` | `0` rankings | `max |Δmean| = 0.0079 kCAD` (`B3 selected`) |
 | **Canonical `T2` (`table_T2_source_year_matrix_DQN.csv`)** | `1,460` displayed cells (`0.1 kCAD` / `0.1%` / `0.1 EFC`) | **`11`** (`0.75%`, `.x5` boundary shifts) | `0` | `0` source/target rankings | `max |Δmean| = 0.0815 kCAD` (`B0 ckpt50`) |
 | **Main Table 3 / `T3` (`table_T3_pareto_lifecycle.csv`)** | `156` displayed cells across 3 horizons | **`0`** | `0` | `0` paradigm rankings | `max |Δmean| = 0.0079 kCAD` |
-| **Canonical `T4` (`table_T4_cross_algo_DRL.csv`)** | `3,840` displayed cells (`0.1 kCAD` / `0.1%`) | **`15`** (`0.39%`, `.x5` boundary shifts) | `0` | `0` rankings | `max |Δmean| = 0.0815 kCAD` |
-| **Main Table 6 & Fig. 6 (`48` four-algo `B3 - B0` rows)** | `48` rows (`mean_diff`, `ttest_p`, `signflip_p`, `*`/`†`) | **`1`** (`DE 2021 DQN selected` `ttest_p`: `0.844 -> 0.845`) | **`0`** (`17/18` sel, `18/18` ckpt50 unchanged) | **`0`** (`*`/`†` markers & all `signflip_p` exact `0.0` diff) | `max |Δdiff| = 0.0259 kCAD`; `max |Δsignflip_p| = 0.0` |
-| **Preregistered Ledger (`136` rows, Tables S4 & S7)** | `136` rows × 5 displayed fields (`diff`, `p`, Holm `p`) | **`0`** | **`0`** | **`0`** (`α=0.05` & `n=5` `0.0625` all unchanged) | `max |Δdiff| = 0.0329 kCAD`; `max |Δsignflip_p| = 0.0`; `max |Δholm_sf| = 0.0` |
+| **Canonical `T4` (`table_T4_cross_algo_DRL.csv`)** | `2,304` displayed cells (`0.1 kCAD` / `0.1%`) | **`15`** (`0.65%`, `.x5` boundary shifts) | `0` | `0` rankings | `max |Δmean| = 0.0815 kCAD` |
+| **Main Table 6 & Fig. 6 (`36` three-algo `B3 - B0` rows)** | `36` rows (`mean_diff`, `ttest_p`, `signflip_p`, `*`/`†`) | **`1`** (`DE 2021 DQN selected` `ttest_p`: `0.844 -> 0.845`) | **`0`** (`17/18` sel, `18/18` ckpt50 unchanged) | **`0`** (`*`/`†` markers & all `signflip_p` exact `0.0` diff) | `max |Δdiff| = 0.0259 kCAD`; `max |Δsignflip_p| = 0.0` |
+| **Preregistered Ledger (`84` rows, Tables S4 & S7)** | `84` rows × 5 displayed fields (`diff`, `p`, Holm `p`) | **`0`** | **`0`** | **`0`** (`α=0.05` & `n=5` `0.0625` all unchanged) | `max |Δdiff| = 0.0329 kCAD`; `max |Δsignflip_p| = 0.0`; `max |Δholm_sf| = 0.0` |
 
 ### Complete List of All Displayed `.x5` Rounding-Boundary Shifts (Direct Recomputation)
 
@@ -96,10 +94,10 @@ Rather than assuming invariance from small cohort-mean differences, **all `7,456
 
 ---
 
-## 5. Protocol-Isolated NVIDIA RTX 4090 Controlled Ablation (`Main Table 7`, `Tables S18–S20`)
+## 5. Protocol-Isolated NVIDIA RTX 4090 Controlled Ablation (`Main Table 7`, `Tables S17–S19`)
 
 - **Complete Weights Retrieved & Packaged Locally (`130` Runs, `250` Unmodified `.zip` Checkpoints)**:
-  - All `70` Alberta ablation runs (`AB-B0`, `AB-B3`, `AB-FLAT-P`, `AB-MM-P`, `AB-B3-Z`, `AB-B0-L`, `AB-MM-P-Z`: `140` checkpoints) and all `60` Germany ablation runs (`DE-B0`, `DE-B3`, `DE-FLAT-P`, `DE-MM-P`, `DE-B3-Z` across 2022/2023 + `DE-B0-L` & `DE-MM-P-Z` 2022: `110` checkpoints) were retrieved from the RTX 4090 server, SHA256-indexed in [`../manifests/ablation_rtx4090_checkpoints.csv`](../manifests/ablation_rtx4090_checkpoints.csv), and published as `bess_drl_rtx4090_ablation_AB_70runs.tar.gz` (`1,235.67 MB`) and `bess_drl_rtx4090_ablation_DE_60runs.tar.gz` (`1,016.41 MB`) on GitHub Release `v1.0.0`. (`DE 2025` was never scheduled for `B0-L` in the original protocol and remains `N/A` in Table 7 / Fig. 7b / Table S18.)
+  - All `70` Alberta ablation runs (`AB-B0`, `AB-B3`, `AB-FLAT-P`, `AB-MM-P`, `AB-B3-Z`, `AB-B0-L`, `AB-MM-P-Z`: `140` checkpoints) and all `60` Germany ablation runs (`DE-B0`, `DE-B3`, `DE-FLAT-P`, `DE-MM-P`, `DE-B3-Z` across 2022/2023 + `DE-B0-L` & `DE-MM-P-Z` 2022: `110` checkpoints) were retrieved from the RTX 4090 server, SHA256-indexed in [`../manifests/ablation_rtx4090_checkpoints.csv`](../manifests/ablation_rtx4090_checkpoints.csv), and published as `bess_drl_rtx4090_ablation_AB_70runs.tar.gz` (`1,235.67 MB`) and `bess_drl_rtx4090_ablation_DE_60runs.tar.gz` (`1,016.41 MB`) on GitHub Release `v1.0.0`. (`DE 2025` was never scheduled for `B0-L` in the original protocol and remains `N/A` in Table 7 / Fig. 7b / Table S17.)
   - **Verification performed (exact scope)**:
     - Windows short-path extraction (`max_path_len <= 113`): **PASS**.
     - `SB3 DQN.load` via `src/compat.py` across all `14/14` `(market, 2022, group)` cohorts: **`14/14` PASS**.

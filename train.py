@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 import torch
 from torch import nn
-from stable_baselines3 import DQN, PPO, SAC
+from stable_baselines3 import DQN, SAC
 from stable_baselines3.common.callbacks import BaseCallback
 from stable_baselines3.common.vec_env import DummyVecEnv, VecNormalize
 
@@ -29,7 +29,7 @@ def linear_schedule(initial_lr: float):
 
 
 def hyperparameters(algo: str) -> dict:
-    return dict({"dqn": C.DQN_KW, "ddqn": C.DQN_KW, "ft": C.FT_KW, "ppo": C.PPO_KW, "sac": C.SAC_KW}[algo])
+    return dict({"dqn": C.DQN_KW, "ddqn": C.DQN_KW, "ft": C.FT_KW, "sac": C.SAC_KW}[algo])
 
 
 def make_training_vec(env, seed: int) -> VecNormalize:
@@ -45,8 +45,6 @@ def build_policy_kwargs(market: str, group: str, algo: str) -> dict:
     kwargs = dict(features_extractor_class=get_extractor(market, group), activation_fn=nn.LeakyReLU)
     if algo in ("dqn", "ddqn", "ft"):
         kwargs["net_arch"] = list(C.HEAD_ARCH)
-    elif algo == "ppo":
-        kwargs.update(net_arch=[dict(pi=[256, 256], vf=[256, 256])], ortho_init=True)
     elif algo == "sac":
         kwargs.update(net_arch=[256, 256], share_features_extractor=False)
     return kwargs
@@ -100,8 +98,6 @@ class ValidationCheckpointCallback(BaseCallback):
         self.candidates = []
         self.best_score = -float("inf")
         self.best_index = None
-        self.best_438k = None
-        self.best_876k = None
 
     def _on_step(self) -> bool:
         if self.n_calls % self.eval_freq or self.num_timesteps > self.total_steps:
@@ -118,7 +114,7 @@ class ValidationCheckpointCallback(BaseCallback):
         rel_ledger = f"ledgers/val_candidate_{idx:03d}.csv.gz"
         write_ledger(self.run_dir / rel_ledger, ledger)
         # Matches production train_worker.py: ckpt50.zip holds the latest evaluated candidate
-        # (candidate #50 at 438k for DQN/DDQN/SAC, candidate #10/#20 for FT-10%/20%, candidate #100 at 876k for PPO).
+        # (candidate #50 at 438k for DQN/DDQN/SAC, candidate #10/#20 for FT-10%/20%).
         self.model.save(str(self.run_dir / "ckpt50.zip"))
         record = dict(
             index=idx,
@@ -134,13 +130,6 @@ class ValidationCheckpointCallback(BaseCallback):
             self.best_score = summary["score"]
             self.best_index = idx
             shutil.copyfile(str(self.run_dir / "ckpt50.zip"), str(self.run_dir / "selected.zip"))
-        if self.algo == "ppo":
-            if self.num_timesteps <= C.FULL_STEPS and (self.best_438k is None or summary["score"] > self.best_438k["score"]):
-                self.best_438k = dict(record)
-                shutil.copyfile(str(self.run_dir / "ckpt50.zip"), str(self.run_dir / "selected_438k.zip"))
-            if self.total_steps >= C.PPO_STEPS and self.num_timesteps <= C.PPO_STEPS and (self.best_876k is None or summary["score"] > self.best_876k["score"]):
-                self.best_876k = dict(record)
-                shutil.copyfile(str(self.run_dir / "ckpt50.zip"), str(self.run_dir / "selected_876k.zip"))
         self.candidates.append(record)
         (self.run_dir / "candidates.json").write_text(json.dumps(self.candidates, indent=2), encoding="utf-8")
         print(f"[val candidate {idx:02d} @ step {self.num_timesteps}] val_return={summary['score']:.2f}", flush=True)
@@ -164,7 +153,7 @@ def train_and_evaluate(
     torch.set_num_threads(int(os.environ.get("TORCH_THREADS", "1")))
 
     if steps is None:
-        steps = C.FT10_STEPS if algo == "ft" else (C.PPO_STEPS if algo == "ppo" else C.FULL_STEPS)
+        steps = C.FT10_STEPS if algo == "ft" else C.FULL_STEPS
     if eval_freq is None:
         eval_freq = C.FT_EVAL_FREQ if algo == "ft" else C.EVAL_FREQ
     if steps // eval_freq < 1:
@@ -207,11 +196,6 @@ def train_and_evaluate(
         vec.save(str(run_dir / "reward_normalizer.pkl"))
 
         tags = ["selected", "ckpt50"]
-        if algo == "ppo":
-            if (run_dir / "selected_438k.zip").is_file():
-                tags.append("selected_438k")
-            if steps >= C.PPO_STEPS and (run_dir / "selected_876k.zip").is_file():
-                tags.append("selected_876k")
 
         eval_targets = list(targets) if targets is not None else (
             [source_year + 1] if algo == "ft" and (source_year + 1) in C.YEARS[market] else list(C.YEARS[market])
@@ -231,8 +215,6 @@ def train_and_evaluate(
             selected_index=callback.best_index,
             selected_score=callback.best_score,
             selected_val_score=callback.best_score,
-            selected_438k=callback.best_438k,
-            selected_876k=callback.best_876k,
             checkpoint_tags=tags,
             fit_start=0,
             fit_end=C.TRAIN_END,
@@ -257,10 +239,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--market", choices=["DE", "AB"], required=True)
     parser.add_argument("--source-year", type=int, required=True)
-    parser.add_argument("--algo", choices=["dqn", "ddqn", "ppo", "sac", "ft"], default="dqn")
+    parser.add_argument("--algo", choices=["dqn", "ddqn", "sac", "ft"], default="dqn")
     parser.add_argument("--group", default="B3", help="B3 | B0 | B0-L | FLAT-P | MM-P | B3-Z")
     parser.add_argument("--seed", type=int, default=101)
-    parser.add_argument("--steps", type=int, help="Training timesteps (default: 438000 for DQN/DDQN/SAC; 876000 for PPO; 43800 for FT-10%%)")
+    parser.add_argument("--steps", type=int, help="Training timesteps (default: 438000 for DQN/DDQN/SAC; 43800 for FT-10%%)")
     parser.add_argument("--eval-freq", type=int, help="Validation checkpoint interval (default: 8760; 4380 for FT)")
     parser.add_argument("--parent-dir", type=Path, help="Parent run directory (required when --algo ft)")
     parser.add_argument("--targets", type=int, nargs="*", help="Optional subset of target evaluation years")

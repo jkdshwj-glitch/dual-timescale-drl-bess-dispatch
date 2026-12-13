@@ -25,7 +25,6 @@ ARCH_GROUPS = ("B3", "B0", "B0-L", "FLAT-P", "MM-P", "B3-Z")
 # Unified RL & VecNormalize protocol
 GAMMA = 0.975431
 FULL_STEPS = 438_000
-PPO_STEPS = 876_000       # Audited Wave 3b PPO budget (actual rollout ceiling: 876,544 steps)
 FT10_STEPS = 43_800
 FT20_STEPS = 87_600
 EVAL_FREQ = 8_760
@@ -72,19 +71,6 @@ FT_KW = dict(
     buffer_size=87_600,
     target_update_interval=2000,
     exploration_initial_eps=0.20,
-)
-
-PPO_KW = dict(
-    learning_rate=3e-4,
-    n_steps=2048,
-    batch_size=256,
-    n_epochs=10,
-    gamma=GAMMA,
-    gae_lambda=0.95,
-    clip_range=0.2,
-    ent_coef=0.01,
-    vf_coef=0.5,
-    max_grad_norm=0.5,
 )
 
 SAC_KW = dict(

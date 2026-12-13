@@ -3,17 +3,17 @@
 Supports four distinct, strictly separated reproduction workflows:
   1. `verify`         : Check presence and SHA256 fingerprints of 9-year input datasets,
                         frozen source-year scalers, and frozen model/ledger artifacts.
-  2. `rebuild-tables` : [Track A - Ledger Reconstruction] Rebuild canonical T1-T4, 136-row
+  2. `rebuild-tables` : [Track A - Ledger Reconstruction] Rebuild canonical T1-T4, 84-row
                         preregistered statistical ledger, and paper Tables 4 & 6 directly from
                         existing dispatch ledgers and compare cell-by-cell against `reference/`.
   3. `eval-frozen`    : [Track B - Frozen Model & Baseline Re-Evaluation] Re-execute frozen
-                        checkpoints (`selected`, `ckpt50`, `selected_438k`, `selected_876k`)
+                        checkpoints (`selected`, `ckpt50`)
                         strictly using their frozen source-year `H_train=[0,5088)` scalers
                         (ZERO target-year refitting) and re-solve Wave 0 DP/MPC/quantile
                         baselines from the 9-year CSVs. Supports batching (`--batch-size`,
                         `--batch-index`), multiprocessing (`--workers`), and crash-safe
                         checkpointed resume (`--resume`), comparing every episode against
-                        `manifests/evaluations_manifest_460.csv` at `1e-6` CAD tolerance.
+                        `manifests/evaluations_manifest_368.csv` at `1e-6` CAD tolerance.
   4. `compare`        : Aggregate all completed Track A / Track B results in `--output-dir`
                         into an explicit reproduction status report separating:
                           - Track A: Ledger-to-table reconstruction
@@ -87,7 +87,7 @@ def _resolve_strict_data_file(data_root: Path, market: str, year: int, filename:
 
 
 def _expected_bundled_scaler_hashes(runs_manifest: dict) -> dict:
-    """Derive the 9 expected bundled scaler relpaths and their exact SHA256 digests from runs_manifest_460."""
+    """Derive the 9 expected bundled scaler relpaths and their exact SHA256 digests from runs_manifest_368."""
     expected = {}
     for r in runs_manifest.get("runs", []):
         rel = r.get("bundled_scaler_relpath")
@@ -291,7 +291,7 @@ def cmd_verify(args) -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     ds_manifest = json.loads((MANIFEST_DIR / "dataset_manifest.json").read_text(encoding="utf-8"))
-    runs_manifest = json.loads((MANIFEST_DIR / "runs_manifest_460.json").read_text(encoding="utf-8"))
+    runs_manifest = json.loads((MANIFEST_DIR / "runs_manifest_368.json").read_text(encoding="utf-8"))
     ablation_manifest = json.loads((MANIFEST_DIR / "ablation_rtx4090_manifest.json").read_text(encoding="utf-8"))
 
     # Optional subset filtering (explicitly NEVER produces a full-suite PASS)
@@ -524,7 +524,7 @@ def cmd_verify(args) -> int:
 
     report = dict(
         status=status,
-        full_460_suite_verified=(status == "PASS"),
+        full_368_suite_verified=(status == "PASS"),
         sha256_mode="full_sha256" if use_full_sha256 else "fast_size_only_not_full_pass",
         scope=dict(
             is_full_suite=is_full_suite_scope,
@@ -548,7 +548,7 @@ def cmd_verify(args) -> int:
             missing_or_mismatched=bundled_bad,
             details=scaler_results,
         ),
-        production_460_artifacts=dict(
+        production_368_artifacts=dict(
             artifacts_root_exists=art_exists,
             total_expected_runs=len(scoped_runs),
             total_benchmark_runs=runs_manifest["total_runs"],
@@ -581,14 +581,14 @@ def cmd_verify(args) -> int:
     md = [
         "# Repository & Artifact Verification Report",
         "",
-        f"- **Overall Verification Status**: **`{status}`** (`full_460_suite_verified={report['full_460_suite_verified']}`, mode=`{report['sha256_mode']}`)",
+        f"- **Overall Verification Status**: **`{status}`** (`full_368_suite_verified={report['full_368_suite_verified']}`, mode=`{report['sha256_mode']}`)",
         f"- **Datasets (`14` nine-year CSV files)**: `{ds_pass}/{len(ds_results)}` exact `SHA256` match (scoped required: `{ds_req_pass}/{len(ds_req)}`).",
         f"- **Bundled Frozen Source-Year Scalers (`9` market-year pairs)**: `{bundled_pass}/{len(expected_bundled)}` exact `SHA256` & `H_train=[0,5088)` match.",
         f"- **Production Artifacts (scoped `{len(scoped_runs)}` of `{runs_manifest['total_runs']}` runs)**: "
         f"`{runs_verified}/{len(scoped_runs)}` `run_meta.json` verified (`missing={len(runs_missing)}`, `mismatch={len(run_meta_mismatch)}`); "
         f"`{run_scalers_verified}/{run_scalers_expected}` per-run `scaler.json` verified; "
         f"`{ckpt_verified}/{expected_ckpts_total}` frozen checkpoints verified (`missing={len(ckpt_missing)}`, `mismatch={len(ckpt_mismatch)}`).",
-        f"- **Isolated RTX 4090 Ablation (Table 7 / Tables S18–S20)**: Per-seed reference tables bundled (`5/5` CSVs); all `130` runs (`250` `.zip` checkpoints) SHA256-indexed in `manifests/ablation_rtx4090_checkpoints.csv` and packaged into two companion release bundles (documented in `manifests/ablation_rtx4090_manifest.json`).",
+        f"- **Isolated RTX 4090 Ablation (Table 7 / Tables S17–S19)**: Per-seed reference tables bundled (`5/5` CSVs); all `130` runs (`250` `.zip` checkpoints) SHA256-indexed in `manifests/ablation_rtx4090_checkpoints.csv` and packaged into two companion release bundles (documented in `manifests/ablation_rtx4090_manifest.json`).",
     ]
     if failure_reasons:
         md += ["", "## Failure Reasons", ""] + [f"- `{r}`" for r in failure_reasons]
@@ -663,7 +663,7 @@ def cmd_rebuild_tables(args) -> int:
 # ------------------------------------------------------------------------------
 def _load_expected_eval_lookup() -> dict:
     lookup = {}
-    with (MANIFEST_DIR / "evaluations_manifest_460.csv").open("r", encoding="utf-8") as f:
+    with (MANIFEST_DIR / "evaluations_manifest_368.csv").open("r", encoding="utf-8") as f:
         for row in csv.DictReader(f):
             key = (
                 row["run_id"],
@@ -711,13 +711,9 @@ def _task_priority_key(task: dict) -> tuple:
         return (0 if (is_full and is_de) else (1 if is_full else 5), rid)
     arch = r.get("architecture") or ""
     algo = r.get("algo") or ""
-    if algo == "ppo" and arch == "B3":
-        return (1, rid)
     if arch == "B3" and algo != "ft":
         return (2, rid)
-    if algo == "ppo":
-        return (3, rid)
-    return (4, rid)
+    return (3, rid)
 
 
 def _worker_eval_one_run(task: dict) -> dict:
@@ -800,8 +796,8 @@ def _worker_eval_one_run(task: dict) -> dict:
             for y in tgt_years
         }
 
-        # Deduplicate byte-identical on-disk checkpoints (e.g. Wave 3b selected.zip == selected_876k.zip)
-        # strictly using actual on-disk SHA256 hashes (never trusting manifest hashes blindly).
+        # Deduplicate byte-identical on-disk checkpoints strictly using actual on-disk SHA256 hashes
+        # (never trusting manifest hashes blindly).
         disk_ckpt_sha = {}
         dedup_map = {}
         unique_tags = []
@@ -880,14 +876,12 @@ def cmd_eval_frozen(args) -> int:
     runs_cache_dir.mkdir(parents=True, exist_ok=True)
     failures_log = out_dir / "failures.jsonl"
 
-    runs_manifest = json.loads((MANIFEST_DIR / "runs_manifest_460.json").read_text(encoding="utf-8"))
+    runs_manifest = json.loads((MANIFEST_DIR / "runs_manifest_368.json").read_text(encoding="utf-8"))
     expected_lookup = _load_expected_eval_lookup()
 
     # Filter selected runs
     selected_runs = []
     for r in runs_manifest["runs"]:
-        if not args.include_preflight and r.get("preflight"):
-            continue
         if args.waves and r["wave"] not in args.waves:
             continue
         if args.markets and r["market"] not in args.markets:
@@ -1029,7 +1023,7 @@ def _summarize_eval_directory(
     out_dir: Path, expected_lookup: dict, scoped_runs: list, elapsed_sec: float, cache_stats: dict = None
 ) -> int:
     runs_cache_dir = out_dir / "eval_runs"
-    runs_manifest = json.loads((MANIFEST_DIR / "runs_manifest_460.json").read_text(encoding="utf-8"))
+    runs_manifest = json.loads((MANIFEST_DIR / "runs_manifest_368.json").read_text(encoding="utf-8"))
     all_cached = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted(runs_cache_dir.glob("*.json"))}
 
     ok_runs, mismatch_runs, missing_art_runs, error_runs, not_run_yet = [], [], [], [], []
@@ -1168,7 +1162,7 @@ def _summarize_eval_directory(
         f"- **Overall Strict `1e-6 CAD` Gate Status**: **`{status}`** (`{elapsed_sec:.1f} s`, runtime errors=`{len(error_runs)}`, missing artifacts=`{len(missing_art_runs)}`)",
         f"- **Scoped Runs Strictly `<= 1e-6 CAD` (`OK`)**: `{len(ok_runs)}/{len(target_list)}` "
         f"(`> 1e-6 CAD`=`{len(mismatch_runs)}`, pending=`{len(not_run_yet)}`)",
-        f"- **Discrete RL (`DQN`, `FT`, `Double-DQN`, `PPO@876k`) & Wave 0 Baselines**: "
+        f"- **Discrete RL (`DQN`, `FT`, `Double-DQN`) & Wave 0 Baselines**: "
         f"`{len(disc_ok_runs)}/{len(disc_ok_runs) + len(disc_mismatch_runs)}` runs `<= 1e-6 CAD` "
         f"(`{disc_matched}/{disc_episodes}` episodes, max `|diff| = {disc_max_diff:.3e} CAD`, median `|diff| = {report['discrete_and_baseline_cohort']['median_abs_diff_cad']:.3e} CAD`)",
         f"- **Continuous-Action `SAC` (`Wave 3c`, 8,760-step `float32` `tanh` rollout)**: "
@@ -1189,7 +1183,7 @@ def _summarize_eval_directory(
 def cmd_compare(args) -> int:
     out_dir = Path(args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    runs_manifest = json.loads((MANIFEST_DIR / "runs_manifest_460.json").read_text(encoding="utf-8"))
+    runs_manifest = json.loads((MANIFEST_DIR / "runs_manifest_368.json").read_text(encoding="utf-8"))
     ablation_manifest = json.loads((MANIFEST_DIR / "ablation_rtx4090_manifest.json").read_text(encoding="utf-8"))
     expected_lookup = _load_expected_eval_lookup()
 
@@ -1225,7 +1219,7 @@ def cmd_compare(args) -> int:
                 runs_ok=track_b["runs_ok"],
                 runs_mismatch_gt_1e6=track_b["runs_mismatch"],
                 runs_error=track_b["runs_error"],
-                total_460_runs=runs_manifest["total_runs"],
+                total_368_runs=runs_manifest["total_runs"],
                 episodes_matched=track_b["episodes_matched_within_1e6_cad"],
                 episodes_evaluated=track_b["episodes_evaluated"],
                 max_abs_diff_cad=track_b["max_abs_diff_cad"],
@@ -1238,7 +1232,7 @@ def cmd_compare(args) -> int:
         Track_C_from_scratch_training=dict(
             status="NOT_VERIFIED_FULL_BUDGET",
             note=(
-                "Full 460-run training from scratch (~80 GPU-hours on 4x NVIDIA RTX 3090 under Python 3.9.23 / "
+                "Full 368-run training from scratch (~60 GPU-hours on 4x NVIDIA RTX 3090 under Python 3.9.23 / "
                 "PyTorch 2.4.0+cu121) was NOT re-executed during repository packaging; only short smoke execution of "
                 "train.py entrypoints was tested."
             ),
@@ -1272,9 +1266,9 @@ def cmd_compare(args) -> int:
         ),
         f"3. **Track C — From-Scratch Full-Budget Training (`train.py`)**: **`{summary['Track_C_from_scratch_training']['status']}`** — {summary['Track_C_from_scratch_training']['note']}",
         "",
-        "## Companion Isolated RTX 4090 Ablation Suite (Outside the 460-Run Primary Suite)",
+        "## Companion Isolated RTX 4090 Ablation Suite (Outside the 368-Run Primary Suite)",
         "",
-        "- **Main Table 7 & Supplementary Tables S18–S20 (Protocol-Isolated NVIDIA RTX 4090 Controlled Ablation)**:",
+        "- **Main Table 7 & Supplementary Tables S17–S19 (Protocol-Isolated NVIDIA RTX 4090 Controlled Ablation)**:",
         "  - Track A reconstruction from bundled per-seed evaluation tables (`reference/ablation_rtx4090/*.csv`) is complete.",
         "  - All `130` RTX 4090 ablation runs (`250` unmodified `.zip` checkpoints across all 7 groups `B0`, `B0-L`, `FLAT-P`, `B3-Z`, `MM-P`, `B3`, `MM-P-Z`) are SHA256-indexed in `manifests/ablation_rtx4090_checkpoints.csv` and packaged into `bess_drl_rtx4090_ablation_{AB_70runs,DE_60runs}.tar.gz` (`14/14` cohorts load-verified, `6` representative cohorts spot-replayed within `<= 1.51e-09 CAD`; `DE 2025` was not scheduled for `B0-L` and is marked `N/A` in the paper).",
     ]
@@ -1289,7 +1283,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_ver = sub.add_parser("verify", help="Verify full SHA256 hashes of datasets, frozen scalers, run metadata, and frozen checkpoints")
     p_ver.add_argument("--data-root", type=Path, help="Dataset directory (default: ./data or $BESS_DATA_ROOT)")
-    p_ver.add_argument("--artifacts-root", type=Path, help="460-run artifacts directory (default: ./artifacts or $BESS_ARTIFACTS_ROOT)")
+    p_ver.add_argument("--artifacts-root", type=Path, help="368-run artifacts directory (default: ./artifacts or $BESS_ARTIFACTS_ROOT)")
     p_ver.add_argument("--output-dir", type=Path, default=Path("outputs/repro_audit"))
     p_ver.add_argument("--waves", nargs="*", help="Optional wave filter (yields SCOPED_SUBSET_PASS, never full-suite PASS)")
     p_ver.add_argument("--run-ids", nargs="*", help="Optional run_id filter (yields SCOPED_SUBSET_PASS, never full-suite PASS)")
@@ -1314,13 +1308,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_ev.add_argument("--data-root", type=Path)
     p_ev.add_argument("--artifacts-root", type=Path)
     p_ev.add_argument("--output-dir", type=Path, default=Path("outputs/repro_audit"))
-    p_ev.add_argument("--waves", nargs="*", help="Subset of waves: wave0 wave1 wave2 wave3a wave3b wave3b_preflight wave3c")
+    p_ev.add_argument("--waves", nargs="*", help="Subset of waves: wave0 wave1 wave2 wave3a wave3c")
     p_ev.add_argument("--markets", nargs="*", choices=["DE", "AB"])
-    p_ev.add_argument("--algos", nargs="*", choices=["wave0", "dqn", "ddqn", "ppo", "sac", "ft"])
+    p_ev.add_argument("--algos", nargs="*", choices=["wave0", "dqn", "ddqn", "sac", "ft"])
     p_ev.add_argument("--architectures", nargs="*", choices=["B0", "B3"])
-    p_ev.add_argument("--checkpoints", nargs="*", choices=["selected", "ckpt50", "selected_438k", "selected_876k"])
+    p_ev.add_argument("--checkpoints", nargs="*", choices=["selected", "ckpt50"])
     p_ev.add_argument("--run-ids", nargs="*", help="Explicit run_id list")
-    p_ev.add_argument("--include-preflight", action="store_true", help="Include the 2 wave3b_preflight runs ( totaling all 460 runs )")
     p_ev.add_argument("--batch-size", type=int, default=0, help="Optional batch size for chunked execution")
     p_ev.add_argument("--batch-index", type=int, default=0, help="0-based batch index when --batch-size > 0")
     p_ev.add_argument("--max-runs", type=int, default=0, help="Optional cap on number of runs in this invocation")

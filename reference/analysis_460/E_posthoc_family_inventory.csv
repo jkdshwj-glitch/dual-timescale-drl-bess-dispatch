@@ -1,7 +1,0 @@
-﻿family,family_size,n_available,min_p,min_holm_p
-E1_aggregate_metrics,396,380,0.001953125,0.7734375
-E1_price_bin_metrics,576,560,0.001953125,1
-E2_aggregate_metrics,231,231,0.0625,1
-E2_price_bin_metrics,336,336,0.0625,1
-E3_aggregate_metrics,165,155,0.001953125,0.322265625
-E3_price_bin_metrics,240,230,0.001953125,0.46875

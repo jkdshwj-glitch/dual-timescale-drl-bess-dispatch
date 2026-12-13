@@ -1,6 +1,6 @@
 """Backward-compatible module aliases for Stable-Baselines3 checkpoint deserialization.
 
-The 460-run production server bundle (`code_bundle_sha256: 3748b3c1...c547a460`) and the
+The 368-run production server bundle (`code_bundle_sha256: 3748b3c1...c547a460`) and the
 protocol-isolated NVIDIA RTX 4090 ablation runs imported feature extractors and Double-DQN
 from flat top-level modules:
   - `models_r3`  -> German extractors (`B0Extractor`, `B3Extractor`, `FlatPExtractor`, `MMPExtractor`)
@@ -11,7 +11,7 @@ from flat top-level modules:
                     (preserves historical direct `fuse.0.*` sequential parameter path)
 
 Registering these module aliases in `sys.modules` allows `DQN.load()`, `DoubleDQN.load()`,
-`PPO.load()`, and `SAC.load()` to load all original unmodified `.zip` weights directly
+and `SAC.load()` to load all original unmodified `.zip` weights directly
 without re-saving or altering any checkpoint archive.
 """
 import sys

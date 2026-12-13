@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.1",
+  "schema_version": "1.2",
   "release_tag_recommended": "v1.0.0",
   "hosting_status": "PUBLISHED_ON_GITHUB_RELEASES_V1.0.0",
   "recommended_hosts": [
@@ -7,12 +7,12 @@
     "GitHub Releases (max 2.0 GB per asset; every volume below is strictly < 1.95 GB)"
   ],
   "full_suite_totals": {
-    "n_volumes": 8,
-    "total_runs": 460,
-    "total_checkpoints": 1068,
-    "total_files": 35723,
-    "total_uncompressed_gb": 8.409,
-    "total_archive_gb": 7.875
+    "n_volumes": 7,
+    "total_runs": 368,
+    "total_checkpoints": 700,
+    "total_files": 23085,
+    "total_uncompressed_gb": 6.95,
+    "total_archive_gb": 6.481
   },
   "extraction_target_dir": "artifacts/",
   "smoke_subset_run_ids": [
@@ -22,13 +22,12 @@
     "wave1_DE_dqn_B3_src2023_seed101",
     "wave2_AB_ft_B3_src2023_seed101_base2022_10pct",
     "wave3a_DE_ddqn_B3_src2022_seed101",
-    "wave3b_AB_ppo_B3_src2022_seed101",
     "wave3c_AB_sac_B3_src2022_seed101"
   ],
-  "missing_external_weights_note": "ZERO missing paper checkpoints: the 8 primary volumes cover 100% (460/460 runs, 1,068 checkpoints) of the 4x RTX 3090 suite, and the 2 RTX 4090 ablation volumes cover 100% (130/130 runs, 250 checkpoints) of Main Table 7 and Supplementary Tables S18-S20 (DE 2025 was not scheduled for B0-L and is N/A by design). All 11 archives + SHA256SUMS.txt are publicly hosted on GitHub Release v1.0.0 (https://github.com/jkdshwj-glitch/dual-timescale-drl-bess-dispatch/releases/tag/v1.0.0).",
+  "missing_external_weights_note": "ZERO missing paper checkpoints: the 7 primary volumes cover 100% (368/368 runs, 700 checkpoints) of the 4x RTX 3090 suite, and the 2 RTX 4090 ablation volumes cover 100% (130/130 runs, 250 checkpoints) of Main Table 7 and Supplementary Tables S17-S19 (DE 2025 was not scheduled for B0-L and is N/A by design). All 10 archives + SHA256SUMS.txt are publicly hosted on GitHub Release v1.0.0 (https://github.com/jkdshwj-glitch/dual-timescale-drl-bess-dispatch/releases/tag/v1.0.0).",
   "bundles": [
     {
-      "filename": "bess_drl_460_wave0_baselines.tar.gz",
+      "filename": "bess_drl_368_wave0_baselines.tar.gz",
       "role": "full_suite_volume",
       "description": "Wave 0 deterministic baselines (601/1201-grid DP Oracles, MPC-Trail7d, MPC-NoTV, q25q75, Idle) + queue_allocations.json",
       "waves": [
@@ -43,10 +42,10 @@
       "archive_gb": 0.0348,
       "under_github_2gb_limit": true,
       "sha256": "01d9f212dc8febb1227b0f91245484894b440625da28e23e13ba39b5c7581ead",
-      "download_url": "https://github.com/jkdshwj-glitch/dual-timescale-drl-bess-dispatch/releases/download/v1.0.0/bess_drl_460_wave0_baselines.tar.gz"
+      "download_url": "https://github.com/jkdshwj-glitch/dual-timescale-drl-bess-dispatch/releases/download/v1.0.0/bess_drl_368_wave0_baselines.tar.gz"
     },
     {
-      "filename": "bess_drl_460_wave1_dqn_DE.tar.gz",
+      "filename": "bess_drl_368_wave1_dqn_DE.tar.gz",
       "role": "full_suite_volume",
       "description": "Wave 1 Germany (DE) DQN B0/B3 checkpoints, frozen scalers, hourly ledgers (50 runs) + wave1/queue_allocations.json",
       "waves": [
@@ -61,10 +60,10 @@
       "archive_gb": 1.1425,
       "under_github_2gb_limit": true,
       "sha256": "1b5eee9eeab3b9c00eeb1dae2efceb660858c549e54075201bf380d169956cfa",
-      "download_url": "https://github.com/jkdshwj-glitch/dual-timescale-drl-bess-dispatch/releases/download/v1.0.0/bess_drl_460_wave1_dqn_DE.tar.gz"
+      "download_url": "https://github.com/jkdshwj-glitch/dual-timescale-drl-bess-dispatch/releases/download/v1.0.0/bess_drl_368_wave1_dqn_DE.tar.gz"
     },
     {
-      "filename": "bess_drl_460_wave1_dqn_AB_B0.tar.gz",
+      "filename": "bess_drl_368_wave1_dqn_AB_B0.tar.gz",
       "role": "full_suite_volume",
       "description": "Wave 1 Alberta (AB) DQN B0 checkpoints, frozen scalers & hourly ledgers (40 runs)",
       "waves": [
@@ -79,10 +78,10 @@
       "archive_gb": 0.7548,
       "under_github_2gb_limit": true,
       "sha256": "c571505c3ea2f895095541267538308abd7e39a62a8572d695a18458c3034ccf",
-      "download_url": "https://github.com/jkdshwj-glitch/dual-timescale-drl-bess-dispatch/releases/download/v1.0.0/bess_drl_460_wave1_dqn_AB_B0.tar.gz"
+      "download_url": "https://github.com/jkdshwj-glitch/dual-timescale-drl-bess-dispatch/releases/download/v1.0.0/bess_drl_368_wave1_dqn_AB_B0.tar.gz"
     },
     {
-      "filename": "bess_drl_460_wave1_dqn_AB_B3.tar.gz",
+      "filename": "bess_drl_368_wave1_dqn_AB_B3.tar.gz",
       "role": "full_suite_volume",
       "description": "Wave 1 Alberta (AB) DQN B3 checkpoints, frozen scalers & hourly ledgers (40 runs)",
       "waves": [
@@ -97,10 +96,10 @@
       "archive_gb": 0.7319,
       "under_github_2gb_limit": true,
       "sha256": "4b217372af56e61429dc6b79dcfc0f17dd9fec1308a38fef564a958b0893b754",
-      "download_url": "https://github.com/jkdshwj-glitch/dual-timescale-drl-bess-dispatch/releases/download/v1.0.0/bess_drl_460_wave1_dqn_AB_B3.tar.gz"
+      "download_url": "https://github.com/jkdshwj-glitch/dual-timescale-drl-bess-dispatch/releases/download/v1.0.0/bess_drl_368_wave1_dqn_AB_B3.tar.gz"
     },
     {
-      "filename": "bess_drl_460_wave2_ft.tar.gz",
+      "filename": "bess_drl_368_wave2_ft.tar.gz",
       "role": "full_suite_volume",
       "description": "Wave 2 periodic warm-start fine-tuning FT-10%/FT-20% (80 runs) + wave2/queue_allocations.json",
       "waves": [
@@ -115,10 +114,10 @@
       "archive_gb": 1.3904,
       "under_github_2gb_limit": true,
       "sha256": "9f4ecf48add792cce32e9bfdd858115155c6cb9d0003f668852fa0013e886fa4",
-      "download_url": "https://github.com/jkdshwj-glitch/dual-timescale-drl-bess-dispatch/releases/download/v1.0.0/bess_drl_460_wave2_ft.tar.gz"
+      "download_url": "https://github.com/jkdshwj-glitch/dual-timescale-drl-bess-dispatch/releases/download/v1.0.0/bess_drl_368_wave2_ft.tar.gz"
     },
     {
-      "filename": "bess_drl_460_wave3a_ddqn.tar.gz",
+      "filename": "bess_drl_368_wave3a_ddqn.tar.gz",
       "role": "full_suite_volume",
       "description": "Wave 3a Double-DQN B0/B3 across DE & AB (50 runs) + wave3a/queue_allocations.json",
       "waves": [
@@ -133,29 +132,10 @@
       "archive_gb": 0.9872,
       "under_github_2gb_limit": true,
       "sha256": "a8b7b775c7a53994090dee9269d98dfd3e96b6b09d169b47be934f9eabe9706e",
-      "download_url": "https://github.com/jkdshwj-glitch/dual-timescale-drl-bess-dispatch/releases/download/v1.0.0/bess_drl_460_wave3a_ddqn.tar.gz"
+      "download_url": "https://github.com/jkdshwj-glitch/dual-timescale-drl-bess-dispatch/releases/download/v1.0.0/bess_drl_368_wave3a_ddqn.tar.gz"
     },
     {
-      "filename": "bess_drl_460_wave3b_ppo.tar.gz",
-      "role": "full_suite_volume",
-      "description": "Wave 3b + preflight PPO@876k B0/B3 across DE & AB (92 runs, 368 checkpoints) + queue_allocations.json",
-      "waves": [
-        "wave3b",
-        "wave3b_preflight"
-      ],
-      "n_runs": 92,
-      "n_checkpoints": 368,
-      "n_files": 12638,
-      "uncompressed_bytes": 1565896157,
-      "archive_bytes": 1496392995,
-      "archive_mb": 1427.07,
-      "archive_gb": 1.3936,
-      "under_github_2gb_limit": true,
-      "sha256": "0180184b5fc8bb17de065ce2535632cf8ca27cfd53b65d2499613230bc629991",
-      "download_url": "https://github.com/jkdshwj-glitch/dual-timescale-drl-bess-dispatch/releases/download/v1.0.0/bess_drl_460_wave3b_ppo.tar.gz"
-    },
-    {
-      "filename": "bess_drl_460_wave3c_sac.tar.gz",
+      "filename": "bess_drl_368_wave3c_sac.tar.gz",
       "role": "full_suite_volume",
       "description": "Wave 3c continuous-action SAC B0/B3 across DE & AB (90 runs) + wave3c/queue_allocations.json",
       "waves": [
@@ -170,12 +150,12 @@
       "archive_gb": 1.4397,
       "under_github_2gb_limit": true,
       "sha256": "94e862bd7358095a614a4054b922e9152bb2a512d241002ee0bc333bb2f9c867",
-      "download_url": "https://github.com/jkdshwj-glitch/dual-timescale-drl-bess-dispatch/releases/download/v1.0.0/bess_drl_460_wave3c_sac.tar.gz"
+      "download_url": "https://github.com/jkdshwj-glitch/dual-timescale-drl-bess-dispatch/releases/download/v1.0.0/bess_drl_368_wave3c_sac.tar.gz"
     },
     {
       "filename": "bess_drl_rtx4090_ablation_AB_70runs.tar.gz",
       "role": "rtx4090_ablation_volume",
-      "description": "Protocol-isolated RTX 4090 Alberta ablation: AB-B0/B3/FLAT-P/MM-P/B3-Z (50 runs) + AB-B0-L (10 runs) + AB-MM-P-Z (10 runs) with scaling.npz, evaluations, results & locks (Main Table 7, Tables S18-S20)",
+      "description": "Protocol-isolated RTX 4090 Alberta ablation: AB-B0/B3/FLAT-P/MM-P/B3-Z (50 runs) + AB-B0-L (10 runs) + AB-MM-P-Z (10 runs) with scaling.npz, evaluations, results & locks (Main Table 7, Tables S17-S19)",
       "waves": [
         "rtx4090_ablation_AB"
       ],
@@ -193,7 +173,7 @@
     {
       "filename": "bess_drl_rtx4090_ablation_DE_60runs.tar.gz",
       "role": "rtx4090_ablation_volume",
-      "description": "Protocol-isolated RTX 4090 Germany ablation: DE-B0/B3 2022-2023 (20 runs) + DE-FLAT-P/MM-P/B3-Z 2022-2023 (30 runs) + DE-B0-L 2022 (5 runs) + DE-MM-P-Z 2022 (5 runs) with scaling.npz, evaluations, results & locks (Main Table 7, Tables S18-S20)",
+      "description": "Protocol-isolated RTX 4090 Germany ablation: DE-B0/B3 2022-2023 (20 runs) + DE-FLAT-P/MM-P/B3-Z 2022-2023 (30 runs) + DE-B0-L 2022 (5 runs) + DE-MM-P-Z 2022 (5 runs) with scaling.npz, evaluations, results & locks (Main Table 7, Tables S17-S19)",
       "waves": [
         "rtx4090_ablation_DE"
       ],
@@ -209,27 +189,26 @@
       "download_url": "https://github.com/jkdshwj-glitch/dual-timescale-drl-bess-dispatch/releases/download/v1.0.0/bess_drl_rtx4090_ablation_DE_60runs.tar.gz"
     },
     {
-      "filename": "bess_drl_460_smoke_subset_8runs.tar.gz",
+      "filename": "bess_drl_368_smoke_subset_7runs.tar.gz",
       "role": "optional_quick_smoke_subset",
-      "description": "Optional lightweight 8-run representative subset (DE & AB across Wave 0, DQN, FT-10%, DDQN, PPO@876k, SAC) for rapid Track B smoke verification",
+      "description": "Optional lightweight 7-run representative subset (DE & AB across Wave 0, DQN, FT-10%, DDQN, SAC) for rapid Track B smoke verification",
       "waves": [
         "wave0",
         "wave1",
         "wave2",
         "wave3a",
-        "wave3b",
         "wave3c"
       ],
-      "n_runs": 8,
-      "n_checkpoints": 14,
-      "n_files": 495,
-      "uncompressed_bytes": 155219272,
-      "archive_bytes": 125209284,
-      "archive_mb": 119.41,
-      "archive_gb": 0.1166,
+      "n_runs": 7,
+      "n_checkpoints": 10,
+      "n_files": 359,
+      "uncompressed_bytes": 139741305,
+      "archive_bytes": 109255282,
+      "archive_mb": 104.19,
+      "archive_gb": 0.1018,
       "under_github_2gb_limit": true,
-      "sha256": "2167f5902114b22cecd747d4f21d30f61de6d3d5b5ea9c9aca6714207799a881",
-      "download_url": "https://github.com/jkdshwj-glitch/dual-timescale-drl-bess-dispatch/releases/download/v1.0.0/bess_drl_460_smoke_subset_8runs.tar.gz"
+      "sha256": "c5e30ba2d176688a526631e18b35e3e317e71bfea44592c867d341476c726ff6",
+      "download_url": "https://github.com/jkdshwj-glitch/dual-timescale-drl-bess-dispatch/releases/download/v1.0.0/bess_drl_368_smoke_subset_7runs.tar.gz"
     }
   ],
   "rtx4090_ablation_totals": {
@@ -241,10 +220,10 @@
     "total_archive_gb": 2.199
   },
   "combined_complete_paper_totals": {
-    "n_volumes": 10,
-    "total_runs": 590,
-    "total_checkpoints": 1318,
-    "total_archive_gb": 10.074
+    "n_volumes": 9,
+    "total_runs": 498,
+    "total_checkpoints": 950,
+    "total_archive_gb": 8.681
   },
   "release_url": "https://github.com/jkdshwj-glitch/dual-timescale-drl-bess-dispatch/releases/tag/v1.0.0",
   "checksums_url": "https://github.com/jkdshwj-glitch/dual-timescale-drl-bess-dispatch/releases/download/v1.0.0/SHA256SUMS.txt"

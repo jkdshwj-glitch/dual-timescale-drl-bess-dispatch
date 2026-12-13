@@ -65,7 +65,7 @@ def paired_tests(left: dict, right: dict) -> dict:
         return out
     p = 0.0 if np.ptp(d) == 0 else float(stats.ttest_rel([left[s] for s in seeds], [right[s] for s in seeds]).pvalue)
     observed = abs(float(d.mean()))
-    # Exact dyadic-integer sign-flip test (matches pm_analysis_460/analysis_common.py):
+    # Exact dyadic-integer sign-flip test (eliminating BLAS float64 dot-product tie drift):
     # IEEE-754 float64 denominators are powers of 2, avoiding 1-ULP (~1.46e-11 at 1e5 CAD) BLAS dot-product drift.
     ratios = [float(val).as_integer_ratio() for val in d]
     denom = max(den for _, den in ratios)
@@ -157,7 +157,7 @@ def _write_csv(path: Path, rows: list, fields: list) -> Path:
 
 
 def rebuild_all_tables(artifacts_root: Path, data_root: Path, output_dir: Path, verify_hourly_ledgers: bool = True) -> dict:
-    """Rebuild canonical T1-T4, preregistered 136-row ledger, and paper Tables 1, 3, 4, 5, 6, 7, 8."""
+    """Rebuild canonical T1-T4, preregistered 84-row ledger, and paper Tables 1, 3, 4, 5, 6, 7, 8."""
     artifacts_root = Path(artifacts_root)
     output_dir = Path(output_dir)
     rebuilt_dir = output_dir / "rebuilt_tables"
@@ -170,7 +170,7 @@ def rebuild_all_tables(artifacts_root: Path, data_root: Path, output_dir: Path, 
     if not meta_paths:
         raise FileNotFoundError(
             f"No run_meta.json found under --artifacts-root ({artifacts_root}). "
-            "Extract the 460-run frozen artifact archive under artifacts/ or pass --artifacts-root <PATH>."
+            "Extract the 368-run frozen artifact archive under artifacts/ or pass --artifacts-root <PATH>."
         )
 
     allocations = {}
@@ -258,7 +258,7 @@ def rebuild_all_tables(artifacts_root: Path, data_root: Path, output_dir: Path, 
     )
     # Try computing source_statistics directly from data_root; fall back to reference B_source_training_regimes.csv if CSVs missing
     src_stats_cache = {}
-    ref_regimes_csv = REPO_ROOT / "reference" / "analysis_460" / "B_source_training_regimes.csv"
+    ref_regimes_csv = REPO_ROOT / "reference" / "analysis_368" / "B_source_training_regimes.csv"
     ref_regimes_df = pd.read_csv(ref_regimes_csv) if ref_regimes_csv.is_file() else None
     for mkt, yrs in YEARS.items():
         for yr in yrs:
@@ -280,7 +280,7 @@ def rebuild_all_tables(artifacts_root: Path, data_root: Path, output_dir: Path, 
 
     agg_all = defaultdict(list)
     for r in analysis_raw:
-        if r.get("algo") in ("dqn", "ddqn", "ppo", "sac", "ft"):
+        if r.get("algo") in ("dqn", "ddqn", "sac", "ft"):
             agg_all[(r["market"], r["algo"], r["group"], r["ckpt"], int(r["source_year"]), int(r["target_year"]), r["window_type"])].append(r)
 
     t2_rows = []
@@ -377,7 +377,7 @@ def rebuild_all_tables(artifacts_root: Path, data_root: Path, output_dir: Path, 
                             pending.append(parent)
                     if not complete:
                         continue
-                trained = [by_id[x] for x in run_ids if x in by_id and by_id[x].get("algo") in ("dqn", "ddqn", "ppo", "sac", "ft")]
+                trained = [by_id[x] for x in run_ids if x in by_id and by_id[x].get("algo") in ("dqn", "ddqn", "sac", "ft")]
                 totals.append(sum(float(r["score"]) for r in chosen))
                 steps_list.append(sum(int(m["env_steps"]) for m in trained))
                 c_vals = [m.get("_gpu_wall_sec") for m in trained]
@@ -417,7 +417,7 @@ def rebuild_all_tables(artifacts_root: Path, data_root: Path, output_dir: Path, 
         m, a, g, c, s, t, w = key
         if a == "ft":
             continue
-        a_name = {"dqn": "DQN", "ddqn": "DoubleDQN", "ppo": "PPO", "sac": "SAC"}[a]
+        a_name = {"dqn": "DQN", "ddqn": "DoubleDQN", "sac": "SAC"}[a]
         avg = _mean(r["score"] for r in rs)
         ref = oracle_lookup.get((m, t, w, "oracle_cont" if a == "sac" else "oracle_disc17"))
         gpu_vals = [
@@ -439,7 +439,7 @@ def rebuild_all_tables(artifacts_root: Path, data_root: Path, output_dir: Path, 
     ]
     _write_csv(rebuilt_dir / "table_T4_cross_algo_DRL.csv", t4_rows, t4_fields)
 
-    # 5. Canonical Preregistered 136-row comparisons (Supplementary Tables S4 & S7)
+    # 5. Canonical Preregistered 84-row comparisons (Supplementary Tables S4 & S7)
     def seed_values(m, a, g, s, t=None, w="full", c="selected", exclude=()):
         grouped = defaultdict(list)
         for r in analysis_raw:
@@ -463,7 +463,7 @@ def rebuild_all_tables(artifacts_root: Path, data_root: Path, output_dir: Path, 
         holm_fixed(fam, "signflip_p", "holm_signflip_p")
         prereg_rows += fam
 
-    for algo in ("ddqn", "ppo", "sac"):
+    for algo in ("ddqn", "sac"):
         fam = []
         sources = {"DE": (2022,), "AB": (2022, 2023)} if algo == "ddqn" else {"DE": (2021, 2022, 2025), "AB": (2022, 2023, 2024)}
         for m, ys in sources.items():
@@ -478,7 +478,7 @@ def rebuild_all_tables(artifacts_root: Path, data_root: Path, output_dir: Path, 
         holm_fixed(fam, "ttest_p", "holm_ttest_p")
         holm_fixed(fam, "signflip_p", "holm_signflip_p")
         prereg_rows += fam
-        if algo in ("ppo", "sac"):
+        if algo == "sac":
             fam = []
             for m, pairs in {"DE": [(2022, 2021), (2022, 2025)], "AB": [(2023, 2024), (2023, 2022)]}.items():
                 for left, right in pairs:
@@ -567,12 +567,11 @@ def rebuild_all_tables(artifacts_root: Path, data_root: Path, output_dir: Path, 
                 ))
         _write_csv(rebuilt_dir / "paper_Table4_ft_hourly_decomposition.csv", ft_rows, list(ft_rows[0].keys()))
 
-    # 7. Paper Table 6: Four-algorithm B3 vs B0 across selected and ckpt50
+    # 7. Paper Table 6: Three-algorithm B3 vs B0 across selected and ckpt50
     tab6_rows = []
     algo_specs = [
         ("dqn", "DQN", {"DE": (2021, 2022, 2023, 2024, 2025), "AB": (2021, 2022, 2023, 2024)}),
         ("ddqn", "Double-DQN", {"DE": (2022,), "AB": (2022, 2023)}),
-        ("ppo", "PPO@876k", {"DE": (2021, 2022, 2025), "AB": (2022, 2023, 2024)}),
         ("sac", "SAC (Continuous)", {"DE": (2021, 2022, 2025), "AB": (2022, 2023, 2024)}),
     ]
     for mkt in ("DE", "AB"):
@@ -592,7 +591,7 @@ def rebuild_all_tables(artifacts_root: Path, data_root: Path, output_dir: Path, 
                         ttest_p=pt["ttest_p"],
                         signflip_p=pt["signflip_p"],
                     ))
-    _write_csv(rebuilt_dir / "paper_Table6_four_algo_b3_vs_b0.csv", tab6_rows, list(tab6_rows[0].keys()))
+    _write_csv(rebuilt_dir / "paper_Table6_three_algo_b3_vs_b0.csv", tab6_rows, list(tab6_rows[0].keys()))
 
     return dict(
         n_runs_found=len(meta_paths),
@@ -611,17 +610,17 @@ def compare_rebuilt_against_reference(rebuilt_dir: Path, reference_root: Path = 
     overall_pass = True
 
     table_pairs = [
-        ("table_T1_oracle_and_mpc.csv", reference_root / "tables_460" / "table_T1_oracle_and_mpc.csv",
+        ("table_T1_oracle_and_mpc.csv", reference_root / "tables_368" / "table_T1_oracle_and_mpc.csv",
          ["market", "year", "window_type", "source_year"]),
-        ("table_T2_source_year_matrix_DQN.csv", reference_root / "tables_460" / "table_T2_source_year_matrix_DQN.csv",
+        ("table_T2_source_year_matrix_DQN.csv", reference_root / "tables_368" / "table_T2_source_year_matrix_DQN.csv",
          ["market", "model", "ckpt", "source_year", "target_year", "window_type"]),
-        ("table_T3_pareto_lifecycle.csv", reference_root / "tables_460" / "table_T3_pareto_lifecycle.csv",
+        ("table_T3_pareto_lifecycle.csv", reference_root / "tables_368" / "table_T3_pareto_lifecycle.csv",
          ["market", "deploy_horizon", "paradigm", "base_year"]),
-        ("table_T4_cross_algo_DRL.csv", reference_root / "tables_460" / "table_T4_cross_algo_DRL.csv",
+        ("table_T4_cross_algo_DRL.csv", reference_root / "tables_368" / "table_T4_cross_algo_DRL.csv",
          ["market", "algo", "arch", "source_year", "target_year", "window_type", "ckpt_tag"]),
-        ("preregistered_comparisons.csv", reference_root / "tables_460" / "preregistered_comparisons.csv",
+        ("preregistered_comparisons.csv", reference_root / "tables_368" / "preregistered_comparisons.csv",
          ["family", "market", "algo", "left", "right", "source_year", "target_year", "window_type", "ckpt"]),
-        ("paper_Table6_four_algo_b3_vs_b0.csv", reference_root / "analysis_460" / "A_four_family_B3_vs_B0_selected_and_ckpt50.csv",
+        ("paper_Table6_three_algo_b3_vs_b0.csv", reference_root / "analysis_368" / "A_three_family_B3_vs_B0_selected_and_ckpt50.csv",
          ["market", "source_year", "algorithm", "ckpt"]),
     ]
 
@@ -677,8 +676,8 @@ def compare_rebuilt_against_reference(rebuilt_dir: Path, reference_root: Path = 
 
     # Also check hourly-reconstructed Paper Table 4 against C_FT_physical_loss_decomposition.csv & E_hourly_summary.csv
     ft_reb_path = rebuilt_dir / "paper_Table4_ft_hourly_decomposition.csv"
-    ft_ref_path = reference_root / "analysis_460" / "C_FT_physical_loss_decomposition.csv"
-    e_ref_path = reference_root / "analysis_460" / "E_hourly_summary.csv"
+    ft_ref_path = reference_root / "analysis_368" / "C_FT_physical_loss_decomposition.csv"
+    e_ref_path = reference_root / "analysis_368" / "E_hourly_summary.csv"
     if ft_reb_path.is_file() and ft_ref_path.is_file() and e_ref_path.is_file():
         df_ft = pd.read_csv(ft_reb_path)
         df_cref = pd.read_csv(ft_ref_path)

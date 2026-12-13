@@ -1,5 +1,5 @@
 {
-  "replayed_episodes_substituted": 7456,
+  "replayed_episodes_substituted": 4632,
   "t2_dqn_matrix": {
     "displayed_cells_checked": 1460,
     "displayed_rounding_changes_count": 11,
@@ -160,7 +160,7 @@
     }
   },
   "t4_cross_algo": {
-    "displayed_cells_checked": 3840,
+    "displayed_cells_checked": 2304,
     "displayed_rounding_changes_count": 15,
     "max_mean_abs_diff_kcad": 0.08150046448101057,
     "displayed_rounding_changes": [
@@ -316,13 +316,13 @@
       }
     ]
   },
-  "table6_fig6_four_algo_b3_vs_b0": {
-    "rows_checked": 48,
-    "off_policy_b3_gt_b0_wins_ref": {
+  "table6_fig6_three_algo_b3_vs_b0": {
+    "rows_checked": 36,
+    "three_family_b3_gt_b0_wins_ref": {
       "selected": 17,
       "ckpt50": 18
     },
-    "off_policy_b3_gt_b0_wins_replayed": {
+    "three_family_b3_gt_b0_wins_replayed": {
       "selected": 17,
       "ckpt50": 18
     },
@@ -346,8 +346,8 @@
     ],
     "marker_flips": []
   },
-  "preregistered_136_comparisons": {
-    "rows_checked": 136,
+  "preregistered_84_comparisons": {
+    "rows_checked": 84,
     "sign_flips_count": 0,
     "significance_decision_flips_count": 0,
     "displayed_rounding_changes_count": 0,

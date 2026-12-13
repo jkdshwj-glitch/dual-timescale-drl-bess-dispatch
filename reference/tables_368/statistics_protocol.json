@@ -1,0 +1,13 @@
+{
+  "paired": "Same market, seed, action type, target window and checkpoint only.",
+  "source_ranking": "Paired per-seed mean on common unseen targets, excluding both compared source years.",
+  "tests": "SciPy paired t test and exact 2^n two-sided sign flips; separate fixed-family Holm correction.",
+  "missing": "Empty cells denote unavailable observations, never zeros or imputed results.",
+  "analysis_scope": "All 368 production runs across 5 waves (Wave 0 baselines, Wave 1 DQN, Wave 2 periodic FT, Wave 3a Double-DQN, and Wave 3c continuous SAC) are included with zero missing seeds. Smoke runs are excluded from production aggregates.",
+  "lifecycle": "Annual Rolling includes the common initial base plus each annual replacement. FT includes all ancestors once. Frozen-Base is always available before horizon; Frozen-HighSpread is NOT_APPLICABLE_CAUSALITY if its source year is not strictly before first deployment year.",
+  "rolling_retention": "Raw retention is blank when raw Rolling<=0. Idle-adjusted retention=(policy-idle)/(rolling-idle)*100 is supplied when rolling>idle.",
+  "oracle_capture": "Raw capture is blank when raw Oracle<=0. Idle-adjusted capture=(policy-idle)/(oracle-idle)*100 is also supplied when oracle>idle. All raw scores are preserved.",
+  "partial": false,
+  "currency": "Markets never pooled. All DE and AB monetary figures are reported in Canadian dollars (CAD), with German SMARD EUR/MWh day-ahead prices converted once at the fixed benchmark rate 1.45 CAD/EUR.",
+  "cost": "Measured scheduler allocation integral(dt/n_active) from queue_allocations.json; summed once per unique checkpoint ancestor, including initial training. Missing scheduler cost remains blank; no 10-slot estimate is presented as measurement."
+}

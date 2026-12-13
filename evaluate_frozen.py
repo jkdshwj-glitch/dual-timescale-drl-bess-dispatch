@@ -15,7 +15,7 @@ os.environ.setdefault("NUMEXPR_NUM_THREADS", "1")
 
 import numpy as np
 import torch
-from stable_baselines3 import DQN, PPO, SAC
+from stable_baselines3 import DQN, SAC
 
 torch.set_num_threads(1)
 warnings.filterwarnings("ignore", message="Could not deserialize object .*")
@@ -28,7 +28,7 @@ from src.datasets import file_sha256, load_scaler, make_features, scaler_sha256
 from src.environments.env_unified import make_env
 from src.models.algos_ddqn import DoubleDQN
 
-ALGORITHMS = {"dqn": DQN, "ft": DQN, "ddqn": DoubleDQN, "ppo": PPO, "sac": SAC}
+ALGORITHMS = {"dqn": DQN, "ft": DQN, "ddqn": DoubleDQN, "sac": SAC}
 
 
 def write_ledger(path, rows) -> Path:

@@ -1,8 +1,8 @@
 {
-  "production_460_training_server": {
+  "production_368_training_server": {
     "source_evidence": [
       "preflight_server.json (Supplementary Table S1)",
-      "system_info.txt embedded inside all 1,068 saved Stable-Baselines3 .zip checkpoints"
+      "system_info.txt embedded inside all 700 saved Stable-Baselines3 .zip checkpoints"
     ],
     "os": "Linux-6.8.0-90-generic-x86_64-with-glibc2.35 (Ubuntu 22.04.1 SMP PREEMPT_DYNAMIC)",
     "gpu_hardware": "4 x NVIDIA GeForce RTX 3090",
@@ -44,23 +44,23 @@
     "cloudpickle": "2.0.0",
     "track_a_ledger_reconstruction": {
       "status": "PASS",
-      "numeric_cells_checked": 10895,
+      "numeric_cells_checked": 8395,
       "max_abs_diff": 4.6566128730773926e-09
     },
     "track_b_frozen_eval_audit": {
-      "execution_status": "COMPLETED_ZERO_ERRORS (460/460 runs, 7456/7456 windows)",
+      "execution_status": "COMPLETED_ZERO_ERRORS (368/368 runs, 4632/4632 windows)",
       "strict_numeric_match_status": "MISMATCH_UNDER_STRICT_1E6",
       "strict_tolerance_cad": 1e-06,
-      "runs_ok_le_1e6_cad": 346,
+      "runs_ok_le_1e6_cad": 254,
       "runs_mismatch_gt_1e6_cad": 114,
-      "episodes_ok_le_1e6_cad": 6045,
+      "episodes_ok_le_1e6_cad": 3221,
       "episodes_mismatch_gt_1e6_cad": 1411,
       "discrete_and_baseline_runs_mismatch_gt_1e6_cad": 24,
       "discrete_and_baseline_max_abs_diff_cad": 1016.7260186630301,
       "continuous_sac_runs_mismatch_gt_1e6_cad": 90,
       "continuous_sac_max_abs_diff_cad": 0.01689661480486393,
       "continuous_sac_max_rel_diff": 1.4990774769415155e-07,
-      "publishable_audit_report": "reports/AUDIT_REPORT_460.md"
+      "publishable_audit_report": "reports/AUDIT_REPORT_368.md"
     }
   }
 }
