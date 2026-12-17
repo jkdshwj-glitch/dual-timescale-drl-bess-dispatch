@@ -1,12 +1,16 @@
 # Frozen Model Checkpoints & Dispatch Ledgers Release Guide
 
+> **Manuscript-to-Archive Encoder Terminology Note**: In the finalized manuscript, encoders are named **`CDTF`** (`B3`), **`FS4`** (`B0`), **`FS24`** (`B0-L`; `DE 2025` is `N/A` by protocol), and **`CDTF-Z`** (`B3-Z`), while `FLAT-P`, `MM-P`, and `MM-P-Z` keep identical names. Immutable Release `v1.0.0` `.tar.gz` bundles and manifest CSVs retain archival directory names (`B3`, `B0`, `B0-L`, `B3-Z`) to preserve exact `SHA256` verification.
+
 To keep regular Git clones fast and well within GitHub's `100 MB` per-file / `2 GB` push limits, **large binary model weights and compressed hourly dispatch ledgers are NOT committed into regular Git history** (see `.gitignore`). Instead:
 - Exact per-file `SHA256` fingerprints, byte sizes, and reference scores for all `368` primary production runs (`700` checkpoints, `4,632` evaluation windows) are tracked in [`../manifests/runs_manifest_368.json`](../manifests/runs_manifest_368.json) and [`../manifests/evaluations_manifest_368.csv`](../manifests/evaluations_manifest_368.csv).
-- Exact per-file `SHA256` fingerprints for all `130` protocol-isolated NVIDIA RTX 4090 ablation runs (`250` checkpoints across all 7 groups `B0`, `B0-L`, `FLAT-P`, `B3-Z`, `MM-P`, `B3`, `MM-P-Z` for Main Table 7 and Tables S17–S19) are tracked in [`../manifests/ablation_rtx4090_manifest.json`](../manifests/ablation_rtx4090_manifest.json) and [`../manifests/ablation_rtx4090_checkpoints.csv`](../manifests/ablation_rtx4090_checkpoints.csv).
+- Exact per-file `SHA256` fingerprints for all `130` protocol-isolated NVIDIA RTX 4090 ablation runs (`250` checkpoints across all 7 groups `FS4` [`B0`], `FS24` [`B0-L`], `FLAT-P`, `CDTF-Z` [`B3-Z`], `MM-P`, `CDTF` [`B3`], `MM-P-Z` for Main Table 7 and Tables S17–S19) are tracked in [`../manifests/ablation_rtx4090_manifest.json`](../manifests/ablation_rtx4090_manifest.json) and [`../manifests/ablation_rtx4090_checkpoints.csv`](../manifests/ablation_rtx4090_checkpoints.csv).
 - Exact release-bundle filenames and `SHA256` checksums are tracked in [`../manifests/release_bundles_manifest.json`](../manifests/release_bundles_manifest.json) and [`../manifests/RELEASE_SHA256SUMS.txt`](../manifests/RELEASE_SHA256SUMS.txt).
 
 > **Public Hosting Status (`PUBLISHED_ON_GITHUB_RELEASES_V1.0.0`)**: All `9` complete paper archive volumes (`7` primary 368-run volumes [`6.481 GB`] + `2` RTX 4090 ablation volumes [`2.199 GB`] = `8.681 GB` total, every volume `< 1.44 GB`) plus the optional `104.19 MB` 7-run smoke subset, `SHA256SUMS.txt`, and `release_bundles_manifest.json` are **publicly hosted on GitHub Release `v1.0.0`**:  
 > `https://github.com/jkdshwj-glitch/dual-timescale-drl-bess-dispatch/releases/tag/v1.0.0`
+>
+> **Companion Zenodo Dataset Archive (Version 1.0)**: Ready-to-run processed German hourly inputs (`2021–2025`) and the automated Alberta (`2021–2024`) reconstruction/verification workflow are permanently archived on Zenodo at [`https://doi.org/10.5281/zenodo.25337564`](https://doi.org/10.5281/zenodo.25337564).
 
 ---
 

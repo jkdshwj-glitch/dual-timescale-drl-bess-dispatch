@@ -1,5 +1,7 @@
 # 368-Run Cross-Platform Reproducibility Audit Report
 
+> **Manuscript-to-Archive Encoder Terminology Note**: Throughout this audit record and underlying SHA256-locked manifests, archival encoder IDs map directly to the finalized manuscript terms as follows: **`CDTF` $\leftrightarrow$ `B3`**, **`FS4` $\leftrightarrow$ `B0`**, **`FS24` $\leftrightarrow$ `B0-L`** (`DE 2025` unscheduled / `N/A` by protocol), **`CDTF-Z` $\leftrightarrow$ `B3-Z`**, **`FLAT-P` $\leftrightarrow$ `FLAT-P`**, **`MM-P` $\leftrightarrow$ `MM-P`**, and **`MM-P-Z` $\leftrightarrow$ `MM-P-Z`**.
+
 This publishable audit summary records the empirical verification results of the locked 368-run production benchmark on a cross-platform Windows 10 x86_64 CPU evaluation environment (`Python 3.9.13`, `PyTorch 2.5.1+cu121`, `SB3 1.7.0`, `Gym 0.21.0`, `NumPy 1.21.5`, `Pandas 1.4.4`, `SciPy 1.9.1`) against the original Ubuntu 22.04 `4 x NVIDIA RTX 3090` CUDA (`Python 3.9.23`, `PyTorch 2.4.0+cu121`) reference archive. **No reference tables were modified and no comparison tolerances (`1e-8` / `1e-6 CAD`) were relaxed.**
 
 ---
@@ -97,7 +99,7 @@ Rather than assuming invariance from small cohort-mean differences, **all `4,632
 ## 5. Protocol-Isolated NVIDIA RTX 4090 Controlled Ablation (`Main Table 7`, `Tables S17–S19`)
 
 - **Complete Weights Retrieved & Packaged Locally (`130` Runs, `250` Unmodified `.zip` Checkpoints)**:
-  - All `70` Alberta ablation runs (`AB-B0`, `AB-B3`, `AB-FLAT-P`, `AB-MM-P`, `AB-B3-Z`, `AB-B0-L`, `AB-MM-P-Z`: `140` checkpoints) and all `60` Germany ablation runs (`DE-B0`, `DE-B3`, `DE-FLAT-P`, `DE-MM-P`, `DE-B3-Z` across 2022/2023 + `DE-B0-L` & `DE-MM-P-Z` 2022: `110` checkpoints) were retrieved from the RTX 4090 server, SHA256-indexed in [`../manifests/ablation_rtx4090_checkpoints.csv`](../manifests/ablation_rtx4090_checkpoints.csv), and published as `bess_drl_rtx4090_ablation_AB_70runs.tar.gz` (`1,235.67 MB`) and `bess_drl_rtx4090_ablation_DE_60runs.tar.gz` (`1,016.41 MB`) on GitHub Release `v1.0.0`. (`DE 2025` was never scheduled for `B0-L` in the original protocol and remains `N/A` in Table 7 / Fig. 7b / Table S17.)
+  - All `70` Alberta ablation runs (`AB-FS4` [`B0`], `AB-CDTF` [`B3`], `AB-FLAT-P`, `AB-MM-P`, `AB-CDTF-Z` [`B3-Z`], `AB-FS24` [`B0-L`], `AB-MM-P-Z`: `140` checkpoints) and all `60` Germany ablation runs (`DE-FS4` [`B0`], `DE-CDTF` [`B3`], `DE-FLAT-P`, `DE-MM-P`, `DE-CDTF-Z` [`B3-Z`] across 2022/2023 + `DE-FS24` [`B0-L`] & `DE-MM-P-Z` 2022: `110` checkpoints) were retrieved from the RTX 4090 server, SHA256-indexed in [`../manifests/ablation_rtx4090_checkpoints.csv`](../manifests/ablation_rtx4090_checkpoints.csv), and published as `bess_drl_rtx4090_ablation_AB_70runs.tar.gz` (`1,235.67 MB`) and `bess_drl_rtx4090_ablation_DE_60runs.tar.gz` (`1,016.41 MB`) on GitHub Release `v1.0.0`. (`DE 2025` was never scheduled for `FS24` [`B0-L`] in the original protocol and remains `N/A` in Table 7 / Fig. 7b / Table S17.)
   - **Verification performed (exact scope)**:
     - Windows short-path extraction (`max_path_len <= 113`): **PASS**.
     - `SB3 DQN.load` via `src/compat.py` across all `14/14` `(market, 2022, group)` cohorts: **`14/14` PASS**.

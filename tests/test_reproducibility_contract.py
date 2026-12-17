@@ -67,6 +67,22 @@ class TestReproducibilityContract(unittest.TestCase):
                 y = ext(x)
             self.assertTrue(bool(torch.isfinite(y).all()))
 
+    def test_manuscript_encoder_aliases_resolve_to_canonical_groups(self):
+        alias_map = {
+            "CDTF": "B3",
+            "FS4": "B0",
+            "FS24": "B0-L",
+            "CDTF-Z": "B3-Z",
+            "FLAT-P": "FLAT-P",
+            "MM-P": "MM-P",
+        }
+        for market in ("DE", "AB"):
+            for alias, canonical in alias_map.items():
+                variants = (alias, alias.lower(), f"{market}-{alias}", f"{market.lower()}-{alias.lower()}")
+                for variant in variants:
+                    self.assertEqual(C.normalize_group(market, variant), f"{market}-{canonical}")
+                    self.assertIs(get_extractor(market, variant), get_extractor(market, canonical))
+
     def test_bundled_frozen_scalers_anti_leakage(self):
         scaler_files = sorted((REPO_ROOT / "manifests" / "frozen_scalers").glob("*_scaler.json"))
         self.assertEqual(len(scaler_files), 9)
@@ -157,7 +173,12 @@ class TestReproducibilityContract(unittest.TestCase):
             REPO_ROOT / "reproduce.py",
         ]
         for item in scan_roots:
-            files = [item] if item.is_file() else [p for p in item.rglob("*") if p.is_file() and "__pycache__" not in p.parts]
+            files = [item] if item.is_file() else [
+                p for p in item.rglob("*")
+                if p.is_file()
+                and "__pycache__" not in p.parts
+                and p.suffix.lower() not in {".png", ".jpg", ".jpeg", ".pdf"}
+            ]
             for fp in files:
                 txt = fp.read_text(encoding="utf-8", errors="ignore")
                 for tok in forbidden_tokens:

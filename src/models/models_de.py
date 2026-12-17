@@ -1,4 +1,4 @@
-"""PyTorch / Stable-Baselines3 feature extractors for Germany (DE, 332-dim dual-timescale & ablations)."""
+"""PyTorch / Stable-Baselines3 feature extractors for Germany (DE, 332-dim CDTF [B3], FS4 [B0], FS24 [B0-L], and CDTF-Z [B3-Z] ablations)."""
 import torch
 import torch.nn as nn
 from stable_baselines3.common.torch_layers import BaseFeaturesExtractor
@@ -14,6 +14,7 @@ MM_FAST_WIDTH = 51
 
 
 class B0ExtractorDE(BaseFeaturesExtractor):
+    """4-frame single-timescale flat stack baseline FS4 (archival identifier: B0)."""
     def __init__(self, observation_space, features_dim=40):
         super().__init__(observation_space, features_dim)
 
@@ -44,7 +45,7 @@ def _split(observations):
 
 
 class B3ExtractorDE(BaseFeaturesExtractor):
-    """Proposed dual-timescale encoder: Fast GRU(9->64) + Slow MLP(84->32) + Fusion(99->64)."""
+    """Proposed causal dual-timescale fusion encoder CDTF (archival ID: B3; also used by CDTF-Z [B3-Z]): Fast GRU(9->64) + Slow MLP(84->32) + Fusion(99->64)."""
 
     def __init__(self, observation_space, features_dim=64):
         super().__init__(observation_space, features_dim)

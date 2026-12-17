@@ -1,5 +1,7 @@
 # Production Server Codebase vs. Public Repository Comparison
 
+> **Manuscript-to-Archive Encoder Terminology Note**: In the finalized manuscript, `CDTF` corresponds to archival identifier `B3`, `FS4` corresponds to `B0`, `FS24` corresponds to `B0-L` (`DE 2025` `N/A` by protocol), and `CDTF-Z` corresponds to `B3-Z`, while `FLAT-P` and `MM-P` are unchanged. Internal class names (`B3Extractor`, `B0Extractor`, `B0LongExtractor`) and `run_meta.json` strings remain unchanged so `cloudpickle` loads all `700` + `250` frozen `.zip` checkpoints cleanly; `train.py --group` and `src/config_protocol.py` (`normalize_group`) accept both naming conventions.
+
 This document records every difference between the frozen 36-file server codebase (`code_bundle_sha256: 3748b3c15c469d51e9eaf25d6c3346ea44992d3b6e8432c3cb3a52a8c547a460` in Supplementary Table S1) that executed the 368-run production benchmark on `4 × NVIDIA RTX 3090` GPUs and this public repository.
 
 **Zero algorithmic, physical, feature-engineering, scaling, or reward equations were changed.** All differences strictly concern package organization, cross-platform paths, removal of cluster queue-scheduling/figure-plotting scripts, and non-mutating reproduction interfaces.

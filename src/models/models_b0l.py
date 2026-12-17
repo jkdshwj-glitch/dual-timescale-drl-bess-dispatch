@@ -1,4 +1,4 @@
-"""Identity feature extractor for flat 24-frame observation stacking (B0-L: 240-d DE / 192-d AB)."""
+"""Identity feature extractor for flat 24-frame observation stacking FS24 (archival identifier: B0-L; 240-d DE / 192-d AB)."""
 from stable_baselines3.common.torch_layers import BaseFeaturesExtractor
 
 

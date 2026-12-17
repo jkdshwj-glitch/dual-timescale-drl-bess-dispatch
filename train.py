@@ -1,4 +1,4 @@
-"""Train dual-timescale (B3) and structural-ablation DRL policies with zero-retraining cross-year evaluation."""
+"""Train causal dual-timescale fusion (CDTF / B3) and structural-ablation DRL policies with zero-retraining cross-year evaluation."""
 import argparse
 import hashlib
 import json
@@ -240,7 +240,7 @@ def main():
     parser.add_argument("--market", choices=["DE", "AB"], required=True)
     parser.add_argument("--source-year", type=int, required=True)
     parser.add_argument("--algo", choices=["dqn", "ddqn", "sac", "ft"], default="dqn")
-    parser.add_argument("--group", default="B3", help="B3 | B0 | B0-L | FLAT-P | MM-P | B3-Z")
+    parser.add_argument("--group", default="B3", help="Encoder architecture: CDTF (or B3) | FS4 (or B0) | FS24 (or B0-L) | FLAT-P | MM-P | CDTF-Z (or B3-Z)")
     parser.add_argument("--seed", type=int, default=101)
     parser.add_argument("--steps", type=int, help="Training timesteps (default: 438000 for DQN/DDQN/SAC; 43800 for FT-10%%)")
     parser.add_argument("--eval-freq", type=int, help="Validation checkpoint interval (default: 8760; 4380 for FT)")

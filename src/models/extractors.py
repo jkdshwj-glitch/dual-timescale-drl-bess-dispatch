@@ -1,4 +1,4 @@
-"""Unified feature-extractor registry across markets (DE, AB) and all 6 architectural variants."""
+"""Unified feature-extractor registry across markets (DE, AB) and all 6 architectural variants: CDTF (B3), FS4 (B0), FS24 (B0-L), FLAT-P, MM-P, and CDTF-Z (B3-Z)."""
 from src.config_protocol import normalize_group
 from src.models.models_de import EXTRACTORS_DE
 from src.models.models_ab import EXTRACTORS_AB

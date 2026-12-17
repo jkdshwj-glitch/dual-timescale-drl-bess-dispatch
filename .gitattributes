@@ -2,10 +2,11 @@
 * text=auto eol=lf
 *.csv -text
 *.json -text
+*.py text eol=lf
 src/environments/storage_model.py -text
 src/environments/grid_model.py -text
-*.py text eol=lf
 *.md text eol=lf
 *.yml text eol=lf
 *.txt text eol=lf
 *.lock text eol=lf
+*.png binary

@@ -21,6 +21,21 @@ SEEDS = {
     "AB": tuple(range(101, 111)),
 }
 ARCH_GROUPS = ("B3", "B0", "B0-L", "FLAT-P", "MM-P", "B3-Z")
+GROUP_ALIASES = {
+    "DUAL": "B3",
+    "CDTF": "B3",
+    "FS4": "B0",
+    "FS24": "B0-L",
+    "CDTF-Z": "B3-Z",
+}
+PAPER_GROUP_LABELS = {
+    "B3": "CDTF",
+    "B0": "FS4",
+    "B0-L": "FS24",
+    "FLAT-P": "FLAT-P",
+    "MM-P": "MM-P",
+    "B3-Z": "CDTF-Z",
+}
 
 # Unified RL & VecNormalize protocol
 GAMMA = 0.975431
@@ -125,14 +140,15 @@ def hours_in_year(year: int) -> int:
 def normalize_group(market: str, group: str) -> str:
     market = str(market).upper()
     g = str(group).upper()
-    if g == "DUAL":
-        g = "B3"
     if g.startswith(market + "-"):
         short = g[len(market) + 1:]
     else:
         short = g
+    short = GROUP_ALIASES.get(short, short)
     if short not in ARCH_GROUPS:
-        raise ValueError(f"Unsupported architecture group '{group}'. Choose from {ARCH_GROUPS}.")
+        raise ValueError(
+            f"Unsupported architecture group '{group}'. Choose from {ARCH_GROUPS} or aliases {tuple(GROUP_ALIASES)}."
+        )
     return f"{market}-{short}"
 
 

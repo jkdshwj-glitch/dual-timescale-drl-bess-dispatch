@@ -1,6 +1,6 @@
 # Nine-Year Multi-Market Dataset Documentation & Acquisition Pipeline
 
-This directory holds legally redistributable synthetic demand series (`data/DE/<YEAR>/`) and receives the processed hourly CSV inputs for the nine-market-year benchmark (**Germany `DE`, 2021–2025**; **Alberta `AB`, 2021–2024**). Complete cryptographic fingerprints (`SHA256`, row/column counts, and license tags) are recorded in [`../manifests/dataset_manifest.json`](../manifests/dataset_manifest.json).
+This directory holds legally redistributable synthetic demand series (`data/DE/<YEAR>/`) and receives the processed hourly CSV inputs for the nine-market-year benchmark (**Germany `DE`, 2021–2025**; **Alberta `AB`, 2021–2024**). The ready-to-run processed German hourly dataset and automated Alberta reconstruction/verification workflow are also permanently archived on Zenodo ([`https://doi.org/10.5281/zenodo.25337564`](https://doi.org/10.5281/zenodo.25337564), Version 1.0). Complete cryptographic fingerprints (`SHA256`, row/column counts, and license tags) are recorded in [`../manifests/dataset_manifest.json`](../manifests/dataset_manifest.json).
 
 ---
 
@@ -39,9 +39,9 @@ data/
 
 | Component | Years | Upstream Source | License / Terms | Distribution in This Repo |
 |---|---|---|---|---|
-| **DE Synthetic Industrial Demand** (`ind_demand_shift_YYYY.csv`, `demand_2025.csv`) | 2021–2025 | Deterministic single-shift manufacturing facility rule (`seed=22`, `FACTOR=4500`, adapted from `masa2203/battery-dispatch-with-DRL`) | **MIT** | **Bundled directly** under `data/DE/2021..2025/` (`1.03 MB` total) + reproducible via `scripts/data/build_de_dataset.py --rebuild-demand`. |
+| **DE Synthetic Industrial Demand** (`ind_demand_shift_YYYY.csv`, `demand_2025.csv`) | 2021–2025 | Deterministic single-shift manufacturing facility rule (`seed=22`, `FACTOR=4500`, adapted from `masa2203/battery-dispatch-with-DRL`; Sage & Zhao, *J. Energy Storage*, 2025, `10.1016/j.est.2025.115428`) | **MIT** | **Bundled directly** under `data/DE/2021..2025/` (`1.03 MB` total) + reproducible via `scripts/data/build_de_dataset.py --rebuild-demand`. |
 | **DE Day-Ahead Wholesale Electricity Price** (`pool_price`) | 2021–2025 | German Bundesnetzagentur / SMARD (`chart 4169`, DE-LU Day-Ahead Auction, hourly UTC) | **CC BY 4.0** | Automated public API downloader provided in [`../scripts/data/fetch_smard_de.py`](../scripts/data/fetch_smard_de.py). |
-| **DE Solar PV, Wind & Temperature** (`pv_power`, `wind_power`, `temperature`, `wind_speed`) | 2021–2025 | Renewables.ninja Point API v1.4 (NASA MERRA-2 reanalysis at `54.2°N, 8.9°E`, Schleswig-Holstein; `2022` archived in `masa2203/battery-dispatch-with-DRL`) | **CC BY-NC 4.0** (Non-Commercial) | Not bundled in this MIT repository to respect `CC BY-NC 4.0` commercial-use restrictions; automated fetcher provided in [`../scripts/data/fetch_renewables_ninja_de.py`](../scripts/data/fetch_renewables_ninja_de.py). |
+| **DE Solar PV, Wind & Temperature** (`pv_power`, `wind_power`, `temperature`, `wind_speed`) | 2021–2025 | Renewables.ninja Point API v1.4 (NASA MERRA-2 reanalysis at `54.2°N, 8.9°E`, Schleswig-Holstein; Pfenninger & Staffell, *Energy* 114, 2016, `10.1016/j.energy.2016.08.060`; Staffell & Pfenninger, *Energy* 114, 2016, `10.1016/j.energy.2016.08.068`; `2022` archived in `masa2203/battery-dispatch-with-DRL`) | **CC BY-NC 4.0** (Non-Commercial) | Not bundled in this MIT repository to respect `CC BY-NC 4.0` commercial-use restrictions (see Zenodo dataset package `10.5281/zenodo.25337564` for compiled non-commercial DE tables, or fetch directly via [`../scripts/data/fetch_renewables_ninja_de.py`](../scripts/data/fetch_renewables_ninja_de.py)). |
 | **AB Wholesale Pool Price** (`pool_price`) | 2021–2024 | Alberta Electric System Operator (AESO) official bulk historical report (`Hourly_Metered_Volumes_and_Pool_Price_and_AIL_2020-Jul2025.csv`) | **AESO Website Terms of Use** | Free one-command download & builder (no registration required) provided in [`../scripts/data/build_ab_dataset.py`](../scripts/data/build_ab_dataset.py). |
 
 ---
@@ -88,7 +88,15 @@ data/
 
 ## 4. Step-by-Step Data Acquisition & Verification Commands
 
-### 4.1 Alberta (`AB`, 2021–2024) — Fully Automated (No Token Required)
+### 4.0 Option A — Official Zenodo Dataset Archive (Version 1.0, Recommended)
+
+For rapid reproduction without requiring a personal Renewables.ninja API token, the complete processed German hourly tables (`2021–2025`, all 10 CSVs, `43,824` hours, `CC BY-NC 4.0`) paired with an automated Alberta (`2021–2024`, `35,064` hours) AESO reconstruction and `SHA256` verification workflow are archived on Zenodo:
+- **DOI**: [`https://doi.org/10.5281/zenodo.25337564`](https://doi.org/10.5281/zenodo.25337564) (`[dataset] Y. Liang, Y. Yao, X. Du, 2026`, Version 1.0).
+- Downloading the archive, placing/reconstructing its `DE/` and `AB/` folders under `./data/`, and running `python reproduce.py verify --data-root data` matches all 14 locked `SHA256` digests in [`../manifests/dataset_manifest.json`](../manifests/dataset_manifest.json).
+
+---
+
+### 4.1 Option B (Part 1): Alberta (`AB`, 2021–2024) — From-Scratch AESO Download (No Token Required)
 
 ```bash
 python scripts/data/build_ab_dataset.py --download --out-dir data
@@ -96,7 +104,7 @@ python scripts/data/build_ab_dataset.py --download --out-dir data
 
 This downloads the official `51.7 MB` AESO bulk CSV (`SHA256: 6fbd272eb2db3638e86b22fa7965474cbcb91a946257abef232529db0c5f62da`), builds all four annual files `data/AB/2021..2024/alberta_<YEAR>_electricity_final.csv`, and verifies their `SHA256` digests against `manifests/dataset_manifest.json`.
 
-### 4.2 Germany (`DE`, 2021–2025)
+### 4.2 Option B (Part 2): Germany (`DE`, 2021–2025) — From-Scratch Upstream API Build
 
 1. **Synthetic industrial demand (`2021–2025`)**: Already bundled in `data/DE/2021..2025/`.
 2. **2022 baseline `all_data_2022.csv`** + **2021/2023/2024/2025 SMARD & Renewables.ninja**:

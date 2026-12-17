@@ -1,4 +1,4 @@
-"""PyTorch / Stable-Baselines3 feature extractors for Alberta (AB, 228-dim dual-timescale & ablations)."""
+"""PyTorch / Stable-Baselines3 feature extractors for Alberta (AB, 228-dim CDTF [B3], FS4 [B0], FS24 [B0-L], and CDTF-Z [B3-Z] ablations)."""
 import torch
 from torch import nn
 from stable_baselines3.common.torch_layers import BaseFeaturesExtractor
@@ -24,7 +24,7 @@ class _FuseAB(nn.Module):
 
 
 class B3ExtractorAB(BaseFeaturesExtractor):
-    """Proposed dual-timescale encoder: Fast GRU(7->64) + Slow MLP(28->32) + Fusion(99->64)."""
+    """Proposed causal dual-timescale fusion encoder CDTF (archival ID: B3; also used by CDTF-Z [B3-Z]): Fast GRU(7->64) + Slow MLP(28->32) + Fusion(99->64)."""
 
     def __init__(self, observation_space):
         super().__init__(observation_space, features_dim=64)
@@ -70,6 +70,7 @@ class MMPExtractorAB(BaseFeaturesExtractor):
 
 
 class B0ExtractorAB(BaseFeaturesExtractor):
+    """4-frame single-timescale flat stack baseline FS4 (archival identifier: B0)."""
     def __init__(self, observation_space):
         super().__init__(observation_space, features_dim=32)
 
