@@ -1,8 +1,8 @@
-# Causal Dual-Timescale Deep Reinforcement Learning for Zero-Retraining Cross-Year Battery Energy Storage Dispatch
+# Forecast-Free Causal Dual-Timescale Deep Reinforcement Learning for Zero-Retraining Battery Energy Storage Dispatch Under Market Regime Shifts
 
 Official implementation and reproducibility suite for:
 
-> **Causal dual-timescale deep reinforcement learning for zero-retraining cross-year battery energy storage dispatch**  
+> **Forecast-free causal dual-timescale deep reinforcement learning for zero-retraining battery energy storage dispatch under market regime shifts**  
 > Yuanqi Liang, Yingliang Yao, Xiaoyue Du, Guoyu Song, Siyuan Dong, and Meng Xu\*  
 > *China Agricultural University; University of International Business and Economics; University of Electronic Science and Technology of China*
 
@@ -175,7 +175,7 @@ If you use this codebase or dataset workflow in academic work, please cite both 
 ```bibtex
 @article{liang2026causal,
   author  = {Liang, Yuanqi and Yao, Yingliang and Du, Xiaoyue and Song, Guoyu and Dong, Siyuan and Xu, Meng},
-  title   = {Causal dual-timescale deep reinforcement learning for zero-retraining cross-year battery energy storage dispatch},
+  title   = {Forecast-free causal dual-timescale deep reinforcement learning for zero-retraining battery energy storage dispatch under market regime shifts},
   journal = {Journal of Energy Storage},
   year    = {2026},
   note    = {Submitted manuscript}
